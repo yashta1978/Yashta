@@ -103,7 +103,8 @@ function bookCard(book,rep,err){
           f(P.q,false,'تعلّم الإجابات',!P.qt),
           f(P.d,false,'التعريفات',!P.dt),
           'فحص الصفحة: '+(P.c?'✓':'☐')+(P.cn?(' (محاولات '+P.cn+')'):'')];
-        dd.appendChild(el('p','note','صفحة '+P.p+':  '+l.join('  |  ')))});
+        dd.appendChild(el('p','note','صفحة '+P.p+':  '+l.join('  |  ')));
+        if(P.sq&&(P.sq.s.length||P.sq.e.length))dd.appendChild(el('p','note','   أسئلة الصفحة '+P.p+' — حلّتها بنفسها: '+(P.sq.s.join('، ')||'—')+'  |  بمساعدة العين أو الخطوات: '+(P.sq.e.join('، ')||'—')))});
       dd.appendChild(el('p','note','فحص الدرس: '+(S.m&&S.m.ok?'✓ أنجزته':(S.m&&S.m.n?('◐ محاولات '+S.m.n+'، الأفضل '+S.m.best):'☐ لم تجرّبه'))));
       c.appendChild(dd)})}
   var ex=rep.ext;if(ex){
