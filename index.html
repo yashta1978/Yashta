@@ -196,6 +196,7 @@ a.task.now .st{color:#b45309;border:1.5px solid #f59e0b}a.task.done .st{color:#1
     <a href="science7-book-v32.html">Science 7 Book — Units 1–3 (Mastery Path) – v32</a>
     <a href="science7-book-v31.html">Science 7 Book — Units 1–3 (Mastery Path) – v31</a>
     <strong>Ara — Grade 7 · Social Studies</strong>
+    <a href="komelayeti-7a-book-v35.html" dir="rtl" lang="ku">کتێبا کۆمەلایەتی ٧ — ل.١٢–٥٨ — v35</a>
     <a href="komelayeti-7a-book-v34.html" dir="rtl" lang="ku">کتێبا کۆمەلایەتی ٧ — ل.١٢–٥٨ — v34</a>
     <a href="komelayeti-7a-book-v27.html" dir="rtl" lang="ku">کتێبا کۆمەلایەتی ٧ — ل.١٢–٥٨ — v27</a>
     <a href="komelayeti-7a-book-v26.html" dir="rtl" lang="ku">کتێبا کۆمەلایەتی ٧ — ل.١٢–٥٨ — v26</a>
@@ -429,8 +430,8 @@ var LESSONS = {
         lang: "ku", dir: "rtl", tag: "KU", href: "islamic7-book-v2.html" }
     ],
     "social-studies": [
-      { title: "کتێبا کۆمەلایەتی ٧", sub: "Pages 12–58 · v33",
-        lang: "ku", dir: "rtl", tag: "KU", href: "komelayeti-7a-book-v34.html" }
+      { title: "کتێبا کۆمەلایەتی ٧", sub: "Pages 12–58 · v35",
+        lang: "ku", dir: "rtl", tag: "KU", href: "komelayeti-7a-book-v35.html" }
     ],
     "social-value": [
       { title: "دام و دەزگەهێن حکومەتێ و مولکێ گشتی — ئەزموون", sub: "Exam · 20 marks · Pages 12–27 · v3",
@@ -536,6 +537,7 @@ var PREVIOUS = {
       { title: "طعم الحرية — v5", sub: "ص٤٩–٥٤ · مفردات وأسئلة الشاعر", lang: "ar", dir: "rtl", tag: "AR", href: "arabic7-taam-alhurriya-v5.html" }
     ],
     "social-studies": [
+      { title: "کتێبا کۆمەلایەتی ٧ — v34", sub: "Pages 12–58", lang: "ku", dir: "rtl", tag: "KU", href: "komelayeti-7a-book-v34.html" },
       { title: "کتێبا کۆمەلایەتی ٧ — v33", sub: "Pages 12–58", lang: "ku", dir: "rtl", tag: "KU", href: "komelayeti-7a-book-v33.html" },
       { title: "کتێبا کۆمەلایەتی ٧ — v32", sub: "Pages 12–58", lang: "ku", dir: "rtl", tag: "KU", href: "komelayeti-7a-book-v32.html" },
       { title: "کتێبا کۆمەلایەتی ٧ — v31", sub: "Pages 12–58", lang: "ku", dir: "rtl", tag: "KU", href: "komelayeti-7a-book-v31.html" },
@@ -683,14 +685,14 @@ var HOMEWORK = { vina: {
 },
   ara: {
   "science": { title: "Science \u2014 Units 1\u20133", href: "science7-book-v32.html", key: "", plain: true, get: function () { return null; } },
-  "social-studies": { title: "Social Studies \u2014 exam review (pp. 42\u201357, without 55)", href: "komelayeti-7a-book-v34.html", key: "soc7-book-progress-v1", get: function (o) { return o && o.PS && o.PS.hw; } },
+  "social-studies": { title: "Social Studies \u2014 exam review (pp. 42\u201357, without 55)", href: "komelayeti-7a-book-v35.html", key: "soc7-book-progress-v1", get: function (o) { return o && o.PS && o.PS.hw; } },
   "arabic": { title: "Arabic \u2014 \u0627\u0644\u0648\u062d\u062f\u0629 \u0662 \u0627\u0644\u0633\u0631\u062f (pp. 40\u201358)", href: "arabic7-book-v7.html", key: "ar7-book-progress-v1", first: true, get: function (o) { return o && o.PS && o.PS.hw; } },
   "kurdish": { title: "Kurdish \u2014 \u0632\u06d5\u06cc\u0646\u06d5\u0628 \u062e\u0627\u0646 (\u06a9\u0686\u06d5 \u06a9\u0648\u0631\u062f) (p. 101)", href: "kurdish7-book-v3.html", key: "kur7-p30-progress-v1", first: true, get: function (o) { return o && o.PS && o.PS.hw; } }
 ,
   "islamic": { title: "Islamic \u2014 \u0643\u0648\u064a\u0632 \u0662\u0663/\u0661\u0662 (\u0635 \u0661\u0661\u2013\u0662\u0662)", href: "islamic7-book-v2.html", key: "isl7-progress-v1", first: true, get: function (o) { return o && o.PS && o.PS.hw; } }
 } };
 var DAYN = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
-var EXAMS = { vina: [ { date: "2026-12-06", sid: "arabic", name: "Arabic dictation", sub: "Sunday 06/12/2026 · سمير (الفقرة الأولى)", href: "arabic6-samir-dictation-v5.html" }, { date: "2026-11-23", sid: "islamic", name: "Islamic quiz", sub: "Monday 23/11/2026 \u00b7 Lessons 6\u20137 (pp. 18\u201324)", href: "islamic6-book-v4.html" }, { date: "2026-11-25", sid: "kurdish", name: "Kurdish quiz", sub: "Wednesday 25/11/2026 \u00b7 pp. 36\u201347", href: "kurdish6-book-v2.html" }, { date: "2026-11-26", sid: "arabic", name: "Arabic exam", sub: "Thursday 26/11/2026 \u00b7 pp. 46\u201353 + exercises pp. 60\u201366 + dictation p. 48", href: "arabic6-book-v11.html" }, { date: "2026-11-29", sid: "science", name: "Science quiz", sub: "Sunday 29/11/2026 \u00b7 pp. 90\u2013103", href: "science6-book-v16.html" }, { date: "2026-12-01", sid: "social-studies", name: "Social Studies quiz", sub: "Tuesday 01/12/2026 \u00b7 pp. 25\u201339 (without 28 and 33)", href: "komelayeti-6a-book-v5.html" }, { date: "2026-12-03", sid: "math", name: "Math quiz", sub: "Thursday 03/12/2026 \u00b7 pp. 54\u201386 (Integers)", href: "math6-integers-book-v5.html" } ], ara: [ { date: "2026-11-23", sid: "science", name: "Science quiz", sub: "Monday 23/11/2026 \u00b7 Unit 3, Sections 1\u20132", href: "science7-book-v32.html" }, { date: "2026-11-24", sid: "arabic", name: "Arabic exam", sub: "Tuesday 24/11/2026 \u00b7 Unit 2 (pp. 40\u201358)", href: "arabic7-book-v2.html" }, { date: "2026-11-25", sid: "kurdish", name: "Kurdish quiz", sub: "Wednesday 25/11/2026 \u00b7 pp. 30\u201339", href: "kurdish7-book-v1.html" }, { date: "2026-12-03", sid: "islamic", name: "Islamic quiz", sub: "Thursday 03/12/2026 \u00b7 pp. 11\u201322", href: "islamic7-book-v2.html" }, { date: "2026-12-06", sid: "social-studies", name: "Social Studies quiz", sub: "Sunday 06/12/2026 \u00b7 pp. 42\u201357 (without 55)", href: "komelayeti-7a-book-v34.html" } ] };
+var EXAMS = { vina: [ { date: "2026-12-06", sid: "arabic", name: "Arabic dictation", sub: "Sunday 06/12/2026 · سمير (الفقرة الأولى)", href: "arabic6-samir-dictation-v5.html" }, { date: "2026-11-23", sid: "islamic", name: "Islamic quiz", sub: "Monday 23/11/2026 \u00b7 Lessons 6\u20137 (pp. 18\u201324)", href: "islamic6-book-v4.html" }, { date: "2026-11-25", sid: "kurdish", name: "Kurdish quiz", sub: "Wednesday 25/11/2026 \u00b7 pp. 36\u201347", href: "kurdish6-book-v2.html" }, { date: "2026-11-26", sid: "arabic", name: "Arabic exam", sub: "Thursday 26/11/2026 \u00b7 pp. 46\u201353 + exercises pp. 60\u201366 + dictation p. 48", href: "arabic6-book-v11.html" }, { date: "2026-11-29", sid: "science", name: "Science quiz", sub: "Sunday 29/11/2026 \u00b7 pp. 90\u2013103", href: "science6-book-v16.html" }, { date: "2026-12-01", sid: "social-studies", name: "Social Studies quiz", sub: "Tuesday 01/12/2026 \u00b7 pp. 25\u201339 (without 28 and 33)", href: "komelayeti-6a-book-v5.html" }, { date: "2026-12-03", sid: "math", name: "Math quiz", sub: "Thursday 03/12/2026 \u00b7 pp. 54\u201386 (Integers)", href: "math6-integers-book-v5.html" } ], ara: [ { date: "2026-11-23", sid: "science", name: "Science quiz", sub: "Monday 23/11/2026 \u00b7 Unit 3, Sections 1\u20132", href: "science7-book-v32.html" }, { date: "2026-11-24", sid: "arabic", name: "Arabic exam", sub: "Tuesday 24/11/2026 \u00b7 Unit 2 (pp. 40\u201358)", href: "arabic7-book-v2.html" }, { date: "2026-11-25", sid: "kurdish", name: "Kurdish quiz", sub: "Wednesday 25/11/2026 \u00b7 pp. 30\u201339", href: "kurdish7-book-v1.html" }, { date: "2026-12-03", sid: "islamic", name: "Islamic quiz", sub: "Thursday 03/12/2026 \u00b7 pp. 11\u201322", href: "islamic7-book-v2.html" }, { date: "2026-12-06", sid: "social-studies", name: "Social Studies quiz", sub: "Sunday 06/12/2026 \u00b7 pp. 42\u201357 (without 55)", href: "komelayeti-7a-book-v35.html" } ] };
 /* Rule (23/11/2026): from 12:00 noon the list shows the NEXT school day, and keeps it until 12:00 noon of the following day.
    Before 12:00 it still shows the current day (so after midnight it does not jump ahead). Fri/Sat are skipped. */
 function firstSchoolDate() {
