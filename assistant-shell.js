@@ -83,6 +83,7 @@
     if (st === 400 && /API key/i.test(msg || '')) return 'The key was not accepted. Tap "Key" and paste it again.';
     if (st === 401 || st === 403) return 'The key was not accepted. Tap "Key" and paste it again.' + (msg ? ' ' + msg : '');
     if (st === 429) return 'Too many requests, or the free limit is used up. Try again later.' + (msg ? ' ' + msg : '');
+    if (st === 503 || st === 500) return 'Google is busy right now. Try again in a minute.';
     if (st) return 'The assistant answered with an error (' + st + ').' + (msg ? ' ' + msg : '');
     return 'Could not reach the assistant. Check the internet and try again.';
   }
@@ -99,21 +100,24 @@
   }
   function ver(n) { var m = /gemini-(\d+(?:\.\d+)?)/.exec(n); return m ? parseFloat(m[1]) : 0; }
   function pickText(all) {
-    var c = all.filter(function (n) { return /flash/.test(n) && !/(tts|image|live|audio|lite|embedding|robotics|computer|native|thinking|exp)/.test(n); });
-    c.sort(function (a, b) { return (/preview/.test(a) ? 1 : 0) - (/preview/.test(b) ? 1 : 0) || ver(b) - ver(a) || a.length - b.length; });
-    return c;
+    var ok = function (n) { return /flash/.test(n) && !/(tts|image|live|audio|embedding|robotics|computer|native|thinking|exp)/.test(n); };
+    var main = all.filter(function (n) { return ok(n) && !/lite/.test(n); }), lite = all.filter(function (n) { return ok(n) && /lite/.test(n); });
+    function srt(c) { c.sort(function (a, b) { return (/preview/.test(a) ? 1 : 0) - (/preview/.test(b) ? 1 : 0) || ver(b) - ver(a) || a.length - b.length; }); return c; }
+    return srt(main).concat(srt(lite));
   }
   function pickTts(all) { var c = all.filter(function (n) { return /tts/.test(n); }); c.sort(function (a, b) { return (/lite/.test(a) ? 1 : 0) - (/lite/.test(b) ? 1 : 0) || ver(b) - ver(a); }); return c; }
+  function retryable(e) { return e && (e.st === 404 || e.st === 429 || e.st >= 500 || (e.st === 400 && !/API key/i.test(e.msg || ''))); }
   function generate(sys, user, json) {
     var chosen = lsGet(MODK);
     function body() { var b = { systemInstruction: { parts: [{ text: sys }] }, contents: [{ role: 'user', parts: [{ text: user }] }], generationConfig: { maxOutputTokens: 3000 } }; if (json) b.generationConfig.responseMimeType = 'application/json'; return b; }
-    function tryModels(list, i) {
-      if (i >= list.length) { var e = new Error('nomodel'); e.st = 404; e.msg = 'No text model was found for this key.'; return Promise.reject(e); }
+    function tryModels(list, i, last) {
+      if (i >= list.length) { if (last) throw last; var e = new Error('nomodel'); e.st = 404; e.msg = 'No text model was found for this key.'; throw e; }
       return call('POST', 'models/' + list[i] + ':generateContent', body()).then(function (j) { lsSet(MODK, list[i]); return j; })
-        .catch(function (e) { if ((e.st === 404 || e.st === 400) && !/API key/i.test(e.msg || '') && i + 1 < list.length) return tryModels(list, i + 1); throw e; });
+        .catch(function (e) { if (retryable(e) && i + 1 < list.length) return tryModels(list, i + 1, e); throw e; });
     }
-    if (chosen) return tryModels([chosen], 0).catch(function (e) { if (e.st === 404 || e.st === 400) { lsSet(MODK, ''); return generate(sys, user, json); } throw e; });
-    return listModels().then(function (all) { return tryModels(pickText(all), 0); });
+    function viaList(skip) { return listModels().then(function (all) { var l = pickText(all).filter(function (n) { return n !== skip; }); return tryModels(l.slice(0, 5), 0, null); }); }
+    if (chosen) return tryModels([chosen], 0, null).catch(function (e) { if (retryable(e)) return viaList(chosen).catch(function (e2) { throw e2.msg && e2.st !== 404 ? e2 : e; }); throw e; });
+    return viaList(null);
   }
   function textOf(j) { var p = j && j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts || []; return p.map(function (x) { return x.text || ''; }).join('').trim(); }
 
