@@ -1,0 +1,17 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Book</title>
+<style>html,body{margin:0;height:100%;background:#fff;overflow:hidden}iframe{position:fixed;left:0;top:0;width:100%;height:100%;border:0;background:#fff}</style></head><body>
+<iframe id="f" allow="fullscreen; autoplay; microphone"></iframe>
+<script>
+/* Book wrapper with the assistant button. Opens the book file unchanged inside a frame; the book keeps its own
+   reporting. No book file is modified. */
+(function(){
+var Q={};location.search.replace(/^\?/,'').split('&').forEach(function(p){var a=p.split('=');if(a[0])Q[a[0]]=decodeURIComponent(a[1]||'')});
+var F=/^[\w.-]+\.html$/.test(Q.f||'')&&!/^(ask|lesson)\.html$/.test(Q.f)?Q.f:'';
+var fr=document.getElementById('f');if(!F){location.replace('index.html');return}
+fr.addEventListener('load',function(){try{var h=fr.contentWindow.location.pathname.split('/').pop();
+  if(h==='index.html'||h==='monitor.html'){location.href=h;return}
+  document.title=fr.contentDocument.title||document.title}catch(e){}});
+fr.src=F;
+})();
+window.ASSIST_MODE='frame';
+</script><script src="assistant-shell.js"></script></body></html>

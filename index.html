@@ -920,7 +920,43 @@ function route() {
 }
 window.addEventListener("hashchange", route);
 if (window.hubGate) window.hubGate();
+/* ---- Assistant (Gemini) on the home page: builds a compact, name-free list of lessons, tasks and exams ---- */
+(function () {
+  function dmy(iso) { var m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(iso || ""); return m ? m[3] + "/" + m[2] + "/" + m[1] : String(iso || ""); }
+  window.ASSIST_OPEN = function (h, who) {
+    if (!/^[\w.-]+\.html$/.test(h || "")) return;
+    var w = wrapHref(h, who);
+    location.href = (w === h && !/^(index|monitor|lesson|ask)\.html$/.test(h)) ? "ask.html?f=" + encodeURIComponent(h) : w;
+  };
+  window.ASSIST_HOME = function () {
+    var items = [], only = null; try { only = onlyStudent(); } catch (e) {}
+    var ids = only && DATA[only] ? [only] : Object.keys(DATA);
+    function reg(label, href, who) { items.push({ label: label, href: href, who: who }); return items.length - 1; }
+    var lab = function (sid) { return sid === "ara" ? "Student A" : "Student B"; };
+    var data = { today: dmy(new Date().toISOString().slice(0, 10)), lessons: [], tasks: {}, exams: [], timetable: {} };
+    ids.forEach(function (sid) {
+      DATA[sid].subjects.forEach(function (sb) {
+        sb.lessons.forEach(function (l) { data.lessons.push({ id: reg(l.title, l.href, sid), student: lab(sid), subject: sb.title, title: l.title, note: l.sub || "" }); });
+      });
+      var days = tasksData(sid) || [];
+      data.tasks[lab(sid)] = days.map(function (dy) {
+        return { day: dy.label, when: dy.rel, subjects: dy.rows.map(function (r) { return r.name || (r.h && r.sid) || r.sid; }),
+          homework: dy.hw.map(function (r) { return { id: reg(r.h.title, r.h.href, sid), subject: r.sid, title: r.h.title, done: !!r.st }; }) };
+      });
+      data.timetable[lab(sid)] = {}; for (var d = 0; d <= 4; d++) data.timetable[lab(sid)][DAYN[d]] = (TIMETABLE[sid] || {})[d] || [];
+      (EXAMS[sid] || []).forEach(function (x) { data.exams.push({ id: reg(x.name, x.href, sid), student: lab(sid), date: dmy(x.date), subject: x.sid, name: x.name, note: x.sub || "" }); });
+    });
+    return { items: items, data: data };
+  };
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null; if (!a || a.target === "_blank" || e.defaultPrevented) return;
+    var h = a.getAttribute("href");
+    if (/^[\w.-]+\.html$/.test(h) && !/^(index|monitor|lesson|ask)\.html$/.test(h)) { e.preventDefault(); location.href = "ask.html?f=" + encodeURIComponent(h); }
+  }, true);
+})();
+window.ASSIST_MODE = "home";
 route();
 </script>
+<script src="assistant-shell.js"></script>
 </body>
 </html>
