@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ara &amp; Vina — Lessons</title>
+<style>
+:root{
+  --bg:#eef4f4; --ink:#1d2b2e; --muted:#5c6f73; --card:#ffffff; --line:#cfdcdc;
+  --accent:#2f4a52; --accent-soft:#e6eeee;
+  --vina:#3f82c4; --vina-soft:#e4eff9;
+  --ara:#c1693b;  --ara-soft:#faece3;
+  --gold:#c9a45c; --bar:#2f4a52;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--bg); color:var(--ink); line-height:1.6;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Naskh Arabic",Arial,sans-serif;
+}
+header{
+  background:var(--bar); color:#fff; text-align:center; padding:20px 16px 16px;
+  border-bottom:4px solid var(--gold);
+}
+header h1{margin:0;font-size:26px;letter-spacing:.3px}
+header p{margin:4px 0 0;font-size:15px;opacity:.85}
+main{max-width:760px;margin:0 auto;padding:16px 16px 40px}
+.crumbs{display:flex;align-items:center;gap:10px;margin:0 0 14px;flex-wrap:wrap}
+.back{
+  display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);
+  background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px;
+  font-size:15px;font-weight:600;min-height:40px;
+}
+.back:hover,.back:focus-visible{border-color:var(--accent)}
+.where{color:var(--muted);font-size:14px}
+h2.view-title{margin:0 0 12px;font-size:22px}
+.grid{display:grid;gap:14px}
+a.card{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;text-decoration:none;color:var(--ink);
+  background:var(--card);border:2px solid var(--line);border-radius:18px;padding:20px 20px;min-height:84px;
+  box-shadow:0 2px 8px rgba(0,0,0,.06);
+}
+a.card:hover,a.card:focus-visible{border-color:var(--accent)}
+a.card .name{font-size:26px;font-weight:700}
+a.card .meta{font-size:15px;color:var(--muted)}
+a.card .native{font-size:20px;color:var(--muted)}
+a.card.vina{border-inline-start:10px solid var(--vina)}
+a.card.ara{border-inline-start:10px solid var(--ara)}
+a.card.pic{padding:0;min-height:0;display:block;position:relative;overflow:hidden;border:3px solid var(--line)}
+a.card.pic img{display:block;width:100%;height:auto}
+a.card.pic .count{display:block;background:#fff;color:var(--muted);font-size:14px;font-weight:600;padding:4px 14px;text-align:center}
+a.card.subject{border-inline-start:10px solid var(--accent)}
+a.card.subject .meta{display:inline-block;margin-top:2px}
+.arrow{font-size:24px;color:var(--muted);flex:none}
+.theme-vina a.card.subject{border-inline-start-color:var(--vina)}
+.theme-ara  a.card.subject{border-inline-start-color:var(--ara)}
+
+a.lesson{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:16px 18px;border-radius:14px;text-decoration:none;color:var(--ink);
+  border:2px solid transparent;min-height:64px;
+}
+.theme-vina a.lesson{background:var(--vina-soft)}
+.theme-ara  a.lesson{background:var(--ara-soft)}
+.theme-vina a.lesson:hover,.theme-vina a.lesson:focus-visible{border-color:var(--vina)}
+.theme-ara  a.lesson:hover,.theme-ara  a.lesson:focus-visible{border-color:var(--ara)}
+.title{font-size:18px;font-weight:600;flex:1}
+.title[lang="ar"],.title[lang="ku"]{font-size:21px;line-height:1.9}
+.tag{
+  flex:none;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;
+  background:#fff;color:var(--muted);border:1px solid var(--line);direction:ltr;
+}
+.sub{display:block;font-size:13px;color:var(--muted);font-weight:400;direction:ltr;text-align:left}
+h3.prev{margin:22px 0 8px;font-size:15px;color:var(--muted);font-weight:600}
+.prev-list{display:grid;gap:8px}
+.prev-list a.lesson{background:#f6f8f8;border:1px solid var(--line);min-height:52px;padding:10px 14px}
+.prev-list .title{font-size:17px;font-weight:500}
+.empty{color:var(--muted);padding:12px 0}
+noscript .plain{max-width:760px;margin:0 auto;padding:16px}
+noscript .plain a{display:block;padding:10px 0}
+.thanks{background:var(--card);border:2px solid var(--line);border-inline-start:8px solid var(--gold);border-radius:16px;padding:14px 18px;margin-top:8px;text-align:center}
+.thanks .tn+.tn{border-top:1px dashed var(--line);margin-top:12px;padding-top:10px}
+.thanks .sign{font-weight:700;color:var(--accent);margin:14px 0 2px;font-size:18px;border-top:1px dashed var(--line);padding-top:10px}
+.thanks .tn[lang="ar"],.thanks .tn[lang="ku"]{font-size:1.08em}
+.thanks h3{margin:0 0 6px;font-size:19px;color:var(--accent)}
+.thanks p{margin:6px 0;font-size:16px;line-height:1.7;color:var(--ink)}
+.hby{margin:2px 0 4px;font-size:19px;font-weight:700;color:var(--gold);letter-spacing:.3px}
+.by{display:block;margin:10px 0 0;text-align:center;font-size:24px;font-weight:700;color:var(--accent)}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 24px}
+
+a.card.tcard{background:linear-gradient(135deg,#fff7e6,#fde7c3);border-color:#f59e0b;min-height:84px;grid-column:1/-1}
+a.card.tcard .name{font-size:22px;font-weight:800}
+a.card.tcard .meta{display:block;margin-top:4px;font-size:14px;color:#6b4a00}
+.tbadge{flex:none;min-width:34px;height:34px;padding:0 10px;border-radius:999px;background:#f59e0b;color:#fff;font-weight:800;font-size:17px;display:inline-flex;align-items:center;justify-content:center}
+.tbadge.ok{background:#16a34a}
+.tpage .day{font-weight:800;font-size:17px;margin:20px 2px 8px;color:#333}
+.tpage .day small{font-weight:600;color:#777;margin-inline-start:6px}
+.tgrid{display:grid;gap:10px}
+a.task{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;padding:10px 16px;border-radius:14px;background:#fff;border:2px solid #d8dee6;color:#222;text-decoration:none}
+a.task .sn{font-weight:700;font-size:17px}a.task .ss{display:block;font-size:13px;color:#666;font-weight:500;margin-top:2px}
+a.task.now{border-color:#f59e0b;background:#fff7e6}a.task.done{border-color:#16a34a;background:#f0fdf4}
+.task .st{font-weight:800;font-size:15px;white-space:nowrap;padding:6px 12px;border-radius:999px;background:#fff}
+a.task.now .st{color:#b45309;border:1.5px solid #f59e0b}a.task.done .st{color:#15803d;border:1.5px solid #16a34a}
+.task.none{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:8px 16px;border-radius:14px;background:#f8fafc;border:2px dashed #d8dee6;color:#6b7280}.task.none .sn{font-weight:600;font-size:16px}.task.none .st{font-weight:600;font-size:14px;background:transparent}.tmore>summary{font-weight:800;font-size:16px;margin:20px 2px 4px;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.mkb{color:#15803d;font-weight:800}.task.mk.none{background:#f0fdf4;border-color:#16a34a;border-style:solid}.task.mk .sn{color:#15803d}
+.twait{margin:10px 2px 0;padding:10px 14px;border-radius:12px;background:#f3f4f6;color:#666;font-size:14px;line-height:1.7}
+.twait b{color:#444}
+</style>
+</head>
+<body>
+<header>
+  <h1>Ara &amp; Vina</h1>
+  <div class="hby">&#9829; Created by their father</div>
+  <p id="hint">Choose a student</p>
+</header>
+
+<main id="app" aria-live="polite"></main>
+
+<noscript>
+  <div class="plain">
+    <p>JavaScript is off. All lessons:</p>
+    <strong>Vina — Grade 6 · Arabic</strong>
+    <a href="arabic6-samir-dictation-v6.html" dir="rtl" lang="ar">إملاء «سمير» – v6</a>
+    <a href="arabic6-unit1-lets-live-together.html" dir="rtl" lang="ar">لِنَتَعايَشْ مَعاً – الوَحْدَةُ ١</a>
+    <a href="arabic6-salah-visit.html" dir="rtl" lang="ar">زِيارَةُ صَلاحٍ</a>
+    <a href="arabic6-tale-of-two-friends.html" dir="rtl" lang="ar">حِكايَةُ صَديقَيْنِ – الوَحْدَةُ ١</a>
+    <a href="arabic6-my-friend-ex6-7.html" dir="rtl" lang="ar">صَديقي: التَّمْرينانِ السّادِسُ وَالسّابِعُ</a>
+    <a href="arabic6-book-v11.html" dir="rtl" lang="ar">كتاب العربية — امتحان الخميس — التمارين ١–٨ و١٤ و١٧–١٩ وعبارات حقوق الطفل (ص ٥٢–٥٣ و٦٠–٦٦)</a>
+    <a href="arabic6-book-v4.html" dir="rtl" lang="ar">كتاب العربية — النسخة السابقة ٣</a>
+    <a href="arabic6-book-v1.html" dir="rtl" lang="ar">كتاب العربية — النسخة السابقة ١</a>
+    <a href="arabic6-book-v3.html" dir="rtl" lang="ar">كتاب العربية — النسخة السابقة ٢</a>
+    <a href="arabic6-exam-review-20-v3.html" dir="rtl" lang="ar">النسخة السابقة ٣</a>
+    <a href="arabic6-unit1-exam-review-20-v2.html" dir="rtl" lang="ar">النسخة السابقة ٢</a>
+    <strong>Vina — Grade 6 · Kurdish</strong>
+    <a href="kurdish6-book-v2.html" dir="rtl" lang="ku">کتێبا کوردی ٦ — ژیرییا دەستکرد، ڕێزمان و ڕۆبۆت (ل.٣٦–٤٧) — v2</a>
+    <strong>Vina — Grade 6 · English</strong>
+    <a href="english6-exam-classbook-7-25-v1.html">Exam review /20 — Class Book pp. 7–25 – v1</a>
+    <strong>Vina — Grade 6 · Math</strong>
+    <a href="math6-estimation-1-1-v1.html">Estimation — Lesson 1-1 – v1</a>
+    <a href="math6-powers-1-3-v1.html">Powers — Lesson 1-3 – v1</a>
+    <a href="math-lesson-1-4.html">Order of Operations — Lesson 1-4</a>
+    <a href="math6-divisibility-prime-factorization-1-5-1-6-v1.html">Divisibility and Prime Factorization — Lessons 1-5, 1-6 – v1</a>
+    <a href="math6-integers-book-v5.html">Integers — Quiz book (pp. 54–86) – v5</a>
+    <strong>Vina — Grade 6 · Science</strong>
+    <a href="science6-producers-consumers-decomposers.html">Producers, Consumers and Decomposers</a>
+    <a href="science6-book-v23.html">Science 6 Book — Sexual Reproduction in Flowering Plants (pp. 136–148) – v23</a>
+    <a href="science6-book-v19.html">Science 6 Book – v19 (previous)</a>
+    <a href="science6-book-v18.html">Science 6 Book – v18 (previous)</a>
+    <a href="science6-book-v17.html">Science 6 Book – v17 (previous)</a>
+    <a href="science6-book-v16.html">Science 6 Book – v16 (previous)</a>
+    <a href="science6-book-v15.html">Science 6 Book – v15 (previous)</a>
+    <a href="science6-book-v14.html">Science 6 Book – v14 (previous)</a>
+    <a href="science6-book-v13.html">Science 6 Book – v13 (previous)</a>
+    <a href="science6-book-v12.html">Science 6 Book – v12 (previous)</a>
+    <a href="science6-book-v11.html">Science 6 Book – v11 (previous)</a>
+    <a href="science6-book-v10.html">Science 6 Book – v10 (previous)</a>
+    <a href="science6-book-v9.html">Science 6 Book – v9 (previous)</a>
+    <a href="science6-book-v8.html">Science 6 Book – v8 (previous)</a>
+    <a href="science6-book-v7.html">Science 6 Book – v7 (previous)</a>
+    <a href="science6-book-v6.html">Science 6 Book – v6 (previous)</a>
+    <a href="science6-book-v5.html">Science 6 Book – v5 (previous)</a>
+    <strong>Vina — Grade 6 · Social Studies</strong>
+    <a href="komelayeti-6a-book-v5.html" dir="rtl" lang="ku">کۆمەڵایەتی ٦ — کتێب (ل.٢٥–٣٩، بێ ٢٨ و ٣٣) – v5</a>
+    <a href="komelayeti-6a-book-v4.html" dir="rtl" lang="ku">کۆمەڵایەتی ٦ — کتێب (ل.٢٥–٣٩، بێ ٢٨ و ٣٣) – v4 (previous)</a>
+    <a href="komelayeti-6a-book-v3.html" dir="rtl" lang="ku">کۆمەڵایەتی ٦ — کتێب (ل.٢٥–٣٩، بێ ٢٨ و ٣٣) – v3 (previous)</a>
+    <a href="komelayeti-6a-book-v2.html" dir="rtl" lang="ku">کۆمەڵایەتی ٦ — کتێب (ل.٣١–٣٧) – v2 (previous)</a>
+    <a href="komelayeti-6a-shorish-1919-1920-v5.html" dir="rtl" lang="ku">شۆڕەش و ڕاپەڕینێن ساڵێن ١٩١٩-١٩٢٠ – v5 (previous)</a>
+    <a href="komelayeti-6a-shorish-1919-1920-v4.html" dir="rtl" lang="ku">شۆڕەش و ڕاپەڕینێن ساڵێن ١٩١٩-١٩٢٠ – v4 (previous)</a>
+    <strong>Vina — Grade 6 · Islamic</strong>
+    <a href="islamic6-book-v4.html" dir="rtl" lang="ku">پەروەردەیا ئیسلامی ٦ — کتێب (ل.٧–٢٤) – v4</a>
+    <a href="islamic6-book-v3.html" dir="rtl" lang="ku">پەروەردەیا ئیسلامی ٦ — کتێب (ل.٧–٢٤) – v3 (previous)</a>
+    <a href="islamic6-book-v2.html" dir="rtl" lang="ku">پەروەردەیا ئیسلامی ٦ — کتێب (ل.٧–٢٤) – v2 (previous)</a>
+    <a href="islamic6-book-v1.html" dir="rtl" lang="ku">پەروەردەیا ئیسلامی ٦ — کتێب (ل.١٨–٢٤) – v1 (previous)</a>
+    <a href="islamic6-lessons-1-5-v2.html" dir="rtl" lang="ku">وانەیێن ئایینی – وانە ١ تا ٥ (ئەزموون ٢٠ نمرە) – v2 (previous)</a>
+    <strong>Vina — Grade 6 · Art</strong>
+    <a href="art6-art-colors-picasso-v2.html">Art, Colors and Picasso – v2</a>
+    <strong>Vina — Grade 6 · PE</strong>
+    <a href="pe6-football-v1.html">Football – v1</a>
+    <strong>Ara — Grade 7 · Arabic</strong>
+    <a href="arabic-storm-lesson.html" dir="rtl" lang="ar">درس اللغة العربية التفاعلي: العَاصِفَةُ</a>
+    <a href="winter-memorization-dictation.html" dir="rtl" lang="ar">فصل الشتاء — حفظ وإملاء</a>
+    <a href="arabic7-unit1-description.html" dir="rtl" lang="ar">كويز الوحدة الأولى</a>
+    <a href="arabic7-unit1-description-pages-v1.html" dir="rtl" lang="ar">الوحدة الأولى: الوصف — ص٢٩ و٣٢ — v1</a>
+    <a href="arabic7-book-v7.html" dir="rtl" lang="ar">كتاب العربية — الوحدة ٢: السرد — v7</a>
+    <strong>Ara — Grade 7 · Math</strong>
+    <a href="math7-mental-math-1-1-v1.html">Mental Math — Lesson 1-1 – v1</a>
+    <a href="math7-powers-1-2-v1.html">Powers — Lesson 1-2 – v1</a>
+    <a href="math7-metric-system-1-3-v1.html">Metric System — Lesson 1-3 – v1</a>
+    <a href="math7-scientific-notation-1-4-v1.html">Scientific Notation — Lesson 1-4 – v1</a>
+    <a href="math7-order-of-operations-1-5-v1.html">Order of Operations — Lesson 1-5 – v1</a>
+    <a href="math7-powers-radicals-1-6-v2.html">Powers and Radicals — Lesson 1-6 – v2</a>
+    <a href="math7-divisibility-1-7-v1.html">Divisibility — Lesson 1-7 – v1</a>
+    <a href="math7-factoring-numbers-1-7-v1.html">Factoring Numbers — Lesson 1-7 – v1</a>
+    <a href="math7-exam-20-all-v2.html">Exam /20 — all lessons 1-1 to 1-7 – v2</a>
+    <a href="math7-greatest-common-factor-1-8-v3.html">Greatest Common Factor — Lesson 1-8 – v3</a>
+    <a href="math7-lcm-1-9-v7.html">Least Common Multiple (LCM) — Lesson 1-9 – v7</a>
+    <a href="math7-chapter1-review-v1.html">Chapter 1 Review, Test and Test Prep – v1</a>
+    <a href="math7-algebraic-expressions-2-1-v1.html">Algebraic Expressions — Lesson 2-1 – v1</a>
+    <strong>Ara — Grade 7 · Science</strong>
+    <a href="science7-book-v32.html">Science 7 Book — Units 1–3 (Mastery Path) – v32</a>
+    <a href="science7-book-v31.html">Science 7 Book — Units 1–3 (Mastery Path) – v31</a>
+    <strong>Ara — Grade 7 · Social Studies</strong>
+    <a href="komelayeti-7a-book-v37.html" dir="rtl" lang="ku">کتێبا کۆمەلایەتی ٧ — ل.١٢–٥٨ — v37</a>
+    <a href="komelayeti-7a-book-v35.html" dir="rtl" lang="ku">کتێبا کۆمەلایەتی ٧ — ل.١٢–٥٨ — v35</a>
+    <a href="komelayeti-7a-book-v34.html" dir="rtl" lang="ku">کتێبا کۆمەلایەتی ٧ — ل.١٢–٥٨ — v34</a>
+    <a href="komelayeti-7a-book-v27.html" dir="rtl" lang="ku">کتێبا کۆمەلایەتی ٧ — ل.١٢–٥٨ — v27</a>
+    <a href="komelayeti-7a-book-v26.html" dir="rtl" lang="ku">کتێبا کۆمەلایەتی ٧ — ل.١٢–٥٨ — v26</a>
+    <a href="komelayeti-7a-book-v25.html" dir="rtl" lang="ku">کتێبا کۆمەلایەتی ٧ — ل.١٢–٥٨ — v25</a>
+    <a href="komelayeti-7a-book-v24.html" dir="rtl" lang="ku">کتێبا کۆمەلایەتی ٧ — ل.١٢–٥٨ — v24</a>
+    <a href="komelayeti-7a-book-v23.html" dir="rtl" lang="ku">کتێبا کۆمەلایەتی ٧ — ل.١٢–٥٨ — v23</a>
+    <a href="komelayeti-7a-book-v22.html" dir="rtl" lang="ku">کتێبا کۆمەلایەتی ٧ — ل.١٢–٥٨ — v22</a>
+    <a href="komelayeti-7a-book-v21.html" dir="rtl" lang="ku">کتێبا کۆمەلایەتی ٧ — ل.١٢–٥٨ — v21</a>
+    <a href="komelayeti-7a-book-v20.html" dir="rtl" lang="ku">کتێبا کۆمەلایەتی ٧ — ل.١٢–٥٨ — v20</a>
+    <a href="komelayeti-7a-book-v19.html" dir="rtl" lang="ku">کتێبا کۆمەلایەتی ٧ — ل.١٢–٥٨ — v19</a>
+    <a href="komelayeti-7a-book-v18.html" dir="rtl" lang="ku">کتێبا کۆمەلایەتی ٧ — ل.١٢–٦٨ — v18</a>
+    <a href="komelayeti-7a-book-v17.html" dir="rtl" lang="ku">کتێبا کۆمەلایەتی ٧ — ل.١٢–٦٨ — v17</a>
+    <a href="komelayeti-7a-book-v16.html" dir="rtl" lang="ku">کتێبا کۆمەلایەتی ٧ — ل.١٢–٦٨ — v16</a>
+    <a href="komelayeti-7a-book-v15.html" dir="rtl" lang="ku">کتێبا کۆمەلایەتی ٧ — ل.١٢–٦٨ — v15</a>
+    <a href="komelayeti-7a-book-v14.html" dir="rtl" lang="ku">کتێبا کۆمەلایەتی ٧ — ل.١٢–٦٠ — v14</a>
+    <a href="komelayeti-7a-book-v13.html" dir="rtl" lang="ku">کتێبا کۆمەلایەتی ٧ — ل.١٢–٦٠ — v13</a>
+    <a href="komelayeti-7a-book-v12.html" dir="rtl" lang="ku">کتێبا کۆمەلایەتی ٧ — ل.١٢–٦٠ — v12</a>
+    <strong>Ara — Grade 7 · Social Value</strong>
+    <a href="komelayeti-7a-social-values-exam-20-v3.html" dir="rtl" lang="ku">دام و دەزگەهێن حکومەتێ و مولکێ گشتی — ئەزموون ٢٠ نمرە — v3</a>
+    <a href="karameyi-7a-mafen-mrovi-v2.html" dir="rtl" lang="ku">قۆناغێن پاراستنا مافێن مرۆڤی — پەرە ٣٤-٣٧ — v2</a>
+    <strong>Ara — Grade 7 · Kurdish</strong>
+    <a href="kurdish7-deng-pit-birge-v2.html" dir="rtl" lang="ku">دەنگ و پیت · برگە · پەیڤ · گرێ — v2</a>
+    <a href="kurdish7-deng-pit-birge-v1.html" dir="rtl" lang="ku">دەنگ و پیت · برگە — v1</a>
+    <a href="kurdish7-book-v3.html" dir="rtl" lang="ku">کتێبا کوردی ٧ — ڕستە، پرس و زەینەب خان (ل.٣٠–٣٩، ١٠١) — v3</a>
+    <strong>Ara — Grade 7 · Islamic</strong>
+    <a href="islamic7-book-v2.html" dir="rtl" lang="ku">ئیسلامی ٧ — کتێب (ل.١١–٢٢) — v2</a>
+    <a href="islamic7-book-v1.html" dir="rtl" lang="ku">ئیسلامی ٧ — کتێب (ل.١١–٢٢) — v1</a>
+    <a href="religion-lesson.html" dir="rtl" lang="ku">وانەیێن ئایینی – ڕاهێنانێن ئاڤاکرنێ</a>
+    <a href="lesson-v2.html" dir="rtl" lang="ku">وانەیێن ئایینی — v2</a>
+    <a href="lesson-v1.html" dir="rtl" lang="ku">وانەیێن ئایینی — v1</a>
+    <strong>Ara — Grade 7 · Art</strong>
+    <a href="art7-art-colors-v3.html">Art and Colors – v3</a>
+    <strong>Ara — Grade 7 · PE</strong>
+    <a href="pe7-basketball-v1.html">Basketball – v1</a>
+  </div>
+</noscript>
+
+<footer>Each lesson opens in its own language.</footer>
+
+<script id="hub-device">// shared: passphrase-protected setup codes (AES-GCM, PBKDF2). Nothing leaves the device.
+function bkB64u(b){var s='';new Uint8Array(b).forEach(function(x){s+=String.fromCharCode(x)});return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function bkUnb64u(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';var r=atob(s),a=new Uint8Array(r.length);for(var i=0;i<r.length;i++)a[i]=r.charCodeAt(i);return a}
+async function bkKey(pass,salt){var base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt:salt,iterations:150000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function bkEncode(obj,pass){var salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));var k=await bkKey(pass,salt);var ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv:iv},k,new TextEncoder().encode(JSON.stringify(obj))));var all=new Uint8Array(28+ct.length);all.set(salt,0);all.set(iv,16);all.set(ct,28);return 'BKS1.'+bkB64u(all)}
+async function bkDecode(code,pass){code=String(code||'').trim();if(code.indexOf('BKS1.')!==0)throw new Error('This is not a setup code.');var all=bkUnb64u(code.slice(5));var k=await bkKey(pass,all.slice(0,16));try{var pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:all.slice(16,28)},k,all.slice(28));return JSON.parse(new TextDecoder().decode(pt))}catch(e){throw new Error('Wrong passphrase or damaged code.')}}
+
+function bkND(s){return String(s||'').replace(/[\u0660-\u0669]/g,function(c){return String(c.charCodeAt(0)-0x0660)}).replace(/[\u06F0-\u06F9]/g,function(c){return String(c.charCodeAt(0)-0x06F0)}).replace(/\s+/g,'')}
+
+(function(){
+var DEVK='bk-device-v1',TESTK='bk-test-v1',PARK='bk-parent-v1',CFGU='reports-config.json';
+function parGet(){try{var o=JSON.parse(localStorage.getItem(PARK)||'null');return o&&o.cfg&&o.cfg.repo&&o.cfg.token?o.cfg:null}catch(e){return null}}
+function parSet(c){try{if(c)localStorage.setItem(PARK,JSON.stringify({cfg:c}));else localStorage.removeItem(PARK)}catch(e){}}
+function devGet(){try{return JSON.parse(localStorage.getItem(DEVK)||'null')}catch(e){return null}}
+function devSet(o){try{if(o)localStorage.setItem(DEVK,JSON.stringify(o));else localStorage.removeItem(DEVK)}catch(e){}}
+function isTest(){try{return localStorage.getItem(TESTK)==='1'}catch(e){return false}}
+function setTest(v){try{if(v)localStorage.setItem(TESTK,'1');else localStorage.removeItem(TESTK)}catch(e){}}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+var css=document.createElement('style');css.textContent='.parents{margin-top:14px;border:1px dashed var(--line,#ccd);border-radius:14px;padding:10px 14px;font-size:14px;color:var(--ink,#234);background:transparent}.parents summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;align-items:center}.parents input{width:100%;box-sizing:border-box;font:inherit;font-size:18px;padding:10px;margin:8px 0;border:2px solid #ccd;border-radius:10px;letter-spacing:4px;text-align:center}.parents button{font:inherit;padding:10px 14px;margin:4px 4px 4px 0;border-radius:10px;border:2px solid #1f6fd1;background:#fff;min-height:44px}.parents button.pri{background:#1f6fd1;color:#fff}.parents .ok{color:#1a7f37}.parents .er{color:#b42318}.parents p{margin:6px 0}.pdash{margin-top:14px}.pdash:empty{display:none}.pdbtn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border-radius:24px;background:#1f6feb;color:#fff;text-decoration:none;font-weight:600;font-size:16px}';document.head.appendChild(css);
+async function loadCfg(){var r=await fetch(CFGU,{cache:'no-store'});if(!r.ok)throw new Error('Setup file not found.');return await r.json()}
+async function tryNumber(cfg,num){
+  for(var i=0;i<(cfg.e||[]).length;i++){var e=cfg.e[i];try{var o=await bkDecode(e.c,num);return {kind:e.k,payload:o,c:e.c}}catch(x){}}
+  return null;
+}
+window.hubGate=function(){
+  try{localStorage.setItem('bk-probe','1');localStorage.removeItem('bk-probe')}catch(e){return}
+  if(devGet()||parGet())return;
+  var ov=el('div','gate');ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');
+  ov.style.cssText='position:fixed;inset:0;z-index:9999;background:#2f4858;display:flex;align-items:center;justify-content:center;padding:20px;font-family:inherit';
+  var card=el('div',null);card.style.cssText='background:#fff;border-radius:20px;padding:24px 20px;max-width:360px;width:100%;text-align:center;box-sizing:border-box';
+  var h=el('h2',null,'Enter your number');h.style.cssText='margin:0 0 6px;font-size:24px;color:#2f4858';
+  var p=el('p',null,'Enter it once on this device. It keeps your lessons and results working.');p.style.cssText='margin:0 0 14px;color:#555;font-size:15px;line-height:1.6';
+  var inp=document.createElement('input');inp.type='password';inp.inputMode='numeric';inp.autocomplete='off';inp.setAttribute('aria-label','Number');
+  inp.style.cssText='width:100%;box-sizing:border-box;font:inherit;font-size:22px;padding:12px;border:2px solid #ccd;border-radius:12px;text-align:center;letter-spacing:6px';
+  var btn=el('button',null,'Enter');btn.style.cssText='margin-top:12px;width:100%;min-height:48px;font:inherit;font-size:18px;font-weight:700;border:0;border-radius:12px;background:#1f6fd1;color:#fff';
+  var msg=el('p',null,'');msg.style.cssText='min-height:22px;margin:10px 0 0;color:#b42318;font-size:15px';
+  async function go(){
+    if(btn.disabled)return;btn.disabled=true;msg.style.color='#555';msg.textContent='\u2026';
+    try{
+      var cfg=await loadCfg();var r=await tryNumber(cfg,bkND(inp.value));
+      if(!r)throw new Error('Wrong number.');
+      if(r.kind==='p'){if(!r.payload||r.payload.role!=='monitor')throw new Error('Wrong number.');parSet(r.payload)}
+      else{var o=r.payload;if(!o||o.role!=='student')throw new Error('Wrong number.');devSet({role:'student',book:'*',who:o.who||'',repo:o.repo,token:o.token,api:o.api||'',enc:r.c,id:Math.random().toString(36).slice(2,8)});setTest(false)}
+      ov.remove();document.documentElement.style.overflow='';
+      if(typeof route==='function')route();
+    }catch(e){msg.style.color='#b42318';msg.textContent=(e&&e.message==='Wrong number.')?'Wrong number. Try again.':(navigator.onLine===false?'No internet. Connect once to enter your number.':String(e&&e.message||'Error'));inp.value='';btn.disabled=false;inp.focus()}
+  }
+  btn.onclick=go;inp.addEventListener('keydown',function(e){if(e.key==='Enter')go()});
+  card.appendChild(h);card.appendChild(p);card.appendChild(inp);card.appendChild(btn);card.appendChild(msg);ov.appendChild(card);
+  document.body.appendChild(ov);document.documentElement.style.overflow='hidden';setTimeout(function(){inp.focus()},50);
+};
+window.parentsCard=function(){
+  var wrap=el('div','parents-wrap'),dash=el('div','pdash');var box=el('details','parents');box.appendChild(el('summary',null,'Parents'));
+  var st=el('p',null,''),msg=el('p',null,''),acts=el('div');
+  var num=document.createElement('input');num.type='password';num.inputMode='numeric';num.autocomplete='off';num.placeholder='Number';num.setAttribute('aria-label','Number');
+  function refresh(){var d=devGet();st.textContent=!d?'This device is not registered. It does not send progress reports.':(d.role!=='student'?'Registered. No reports from here.':(isTest()?'Registered. TEST SESSION: reports are paused.':'Registered. Progress reports are sent.'));
+    acts.textContent='';if(d){
+      var tt=el('button',null,isTest()?'End the test session':'Start a test session');
+      tt.onclick=async function(){try{await bkDecode(d.enc,bkND(num.value));setTest(!isTest());msg.className='ok';msg.textContent=isTest()?'Test session: nothing is reported.':'Reports resume.';num.value='';refresh()}catch(e){msg.className='er';msg.textContent='Enter your number first.'}};acts.appendChild(tt);
+      var un=el('button',null,'Remove registration');
+      un.onclick=async function(){try{await bkDecode(d.enc,bkND(num.value));devSet(null);setTest(false);msg.className='ok';msg.textContent='Removed.';num.value='';refresh()}catch(e){msg.className='er';msg.textContent='Enter your number first.'}};acts.appendChild(un);
+    }
+    dash.textContent='';
+    if(parGet()){
+      var a=el('a','pdbtn','\u{1F4CA} Open dashboard');a.href='monitor.html';a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','Open dashboard');dash.appendChild(a);
+      var fg=el('button',null,'Forget this device');fg.onclick=function(){parSet(null);msg.className='ok';msg.textContent='This device was forgotten.';refresh()};acts.appendChild(fg);
+      if(!d)st.textContent='This device is registered for the dashboard.';
+    }
+  }
+  var go=el('button','pri','Enter');
+  go.onclick=async function(){
+    msg.className='';msg.textContent='…';
+    try{var cfg=await loadCfg();var r=await tryNumber(cfg,bkND(num.value));
+      if(!r)throw new Error('Wrong number.');
+      if(r.kind==='p'){if(!r.payload||r.payload.role!=='monitor')throw new Error('Wrong number.');parSet(r.payload);msg.className='ok';msg.textContent='Registered for the dashboard.';num.value='';refresh();return}
+      var o=r.payload;if(o.role!=='student')throw new Error('Wrong number.');
+      devSet({role:'student',book:'*',who:o.who||'',repo:o.repo,token:o.token,api:o.api||'',enc:r.c,id:Math.random().toString(36).slice(2,8)});
+      setTest(false);msg.className='ok';msg.textContent='Registered.';num.value='';refresh();
+    }catch(e){msg.className='er';msg.textContent=e.message}
+  };
+  box.appendChild(st);box.appendChild(num);box.appendChild(go);box.appendChild(msg);box.appendChild(acts);refresh();
+  wrap.appendChild(dash);wrap.appendChild(box);
+  return wrap;
+};
+})();
+</script>
+<script>
+/* ---- Data: add a lesson to a subject's list below and it appears automatically ---- */
+var SUBJECTS = [   /* the same 13 subjects for both classes (from the timetables) */
+  { id: "arabic",   title: "Arabic",          native: "عربي",   nativeLang: "ar" },
+  { id: "islamic",  title: "Islamic",         native: "ئیسلامی", nativeLang: "ku" },
+  { id: "english",  title: "English" },
+  { id: "kurdish",  title: "Kurdish",         native: "کوردی",  nativeLang: "ku" },
+  { id: "math",     title: "Math" },
+  { id: "science",  title: "Science" },
+  { id: "social-studies", title: "Social Studies" },
+  { id: "social-value",   title: "Social Value" },
+  { id: "reading-writing", title: "Reading & Writing" },
+  { id: "music",    title: "Music" },
+  { id: "art",      title: "Art" },
+  { id: "pe",       title: "PE" },
+  { id: "ict",      title: "ICT" }
+];
+
+var LESSONS = {
+  vina: {
+    arabic: [
+      { title: "لِنَتَعايَشْ مَعاً – الوَحْدَةُ ١",
+        lang: "ar", dir: "rtl", tag: "AR", href: "arabic6-unit1-lets-live-together.html" },
+      { title: "زِيارَةُ صَلاحٍ",
+        lang: "ar", dir: "rtl", tag: "AR", href: "arabic6-salah-visit.html" },
+      { title: "حِكايَةُ صَديقَيْنِ – الوَحْدَةُ ١",
+        lang: "ar", dir: "rtl", tag: "AR", href: "arabic6-tale-of-two-friends.html" },
+      { title: "صَديقي: التَّمْرينانِ السّادِسُ وَالسّابِعُ",
+        lang: "ar", dir: "rtl", tag: "AR", href: "arabic6-my-friend-ex6-7.html" },
+      { title: "كتاب العربية — امتحان الخميس — التمارين ١–٨ و١٤ و١٧–١٩ وعبارات حقوق الطفل (ص ٥٢–٥٣ و٦٠–٦٦)",
+        lang: "ar", dir: "rtl", tag: "AR", href: "arabic6-book-v11.html" },
+      { title: "إملاء «سمير» – v6", lang: "ar", dir: "rtl", tag: "AR", href: "arabic6-samir-dictation-v6.html" }
+    ],
+    kurdish: [
+      { title: "کتێبا کوردی ٦ — ژیرییا دەستکرد، ڕێزمان و ڕۆبۆت — v1", sub: "pp. 36–47 · کویز ٢٥/١١/٢٠٢٦",
+        lang: "ku", dir: "rtl", tag: "KU", href: "kurdish6-book-v2.html" }
+    ],
+    english: [
+      { title: "Exam review /20 — Class Book pp. 7–25 – v1", sub: "Book pages, Summary, Questions, Exam /20",
+        lang: "en", dir: "ltr", tag: "EN", href: "english6-exam-classbook-7-25-v1.html" }
+    ],
+    math: [
+      { title: "Estimation — Lesson 1-1 – v1",
+        lang: "en", dir: "ltr", tag: "EN", href: "math6-estimation-1-1-v1.html" },
+      { title: "Powers — Lesson 1-3 – v1",
+        lang: "en", dir: "ltr", tag: "EN", href: "math6-powers-1-3-v1.html" },
+      { title: "Order of Operations — Lesson 1-4", sub: "Book pages 28–33",
+        lang: "en", dir: "ltr", tag: "EN", href: "math-lesson-1-4.html" },
+      { title: "Divisibility and Prime Factorization — Lessons 1-5, 1-6 – v1", sub: "Book pages 34–43",
+        lang: "en", dir: "ltr", tag: "EN", href: "math6-divisibility-prime-factorization-1-5-1-6-v1.html" },
+      { title: "Integers — Quiz book (pp. 54–86) – v5", sub: "Chapter 2 · Quiz Thursday 03/12/2026",
+        lang: "en", dir: "ltr", tag: "EN", href: "math6-integers-book-v5.html" }
+    ],
+    science: [
+      { title: "Producers, Consumers and Decomposers", sub: "Definitions",
+        lang: "en", dir: "ltr", tag: "EN", href: "science6-producers-consumers-decomposers.html" },
+      { title: "Science 6 Book — Sexual Reproduction in Flowering Plants – v23", sub: "Book pages 136–148 · homework: pp. 139, 140, 142",
+        lang: "en", dir: "ltr", tag: "EN", href: "science6-book-v23.html" }
+    ],
+    "social-studies": [
+      { title: "کۆمەڵایەتی ٦ — کتێب – v5", sub: "ص٢٥–٣٩ (بێ ٢٨ و ٣٣) · واجب يومي + ئەزموون الثلاثاء 01/12/2026 · تخطّي",
+        lang: "ku", dir: "rtl", tag: "KU", href: "komelayeti-6a-book-v5.html" }
+    ],
+    islamic: [
+      { title: "پەروەردەیا ئیسلامی ٦ — کتێب (ل.٧–٢٤) – v4",
+        lang: "ku", dir: "rtl", tag: "KU", href: "islamic6-book-v4.html" }
+    ],
+    art: [
+      { title: "Art, Colors and Picasso – v2", sub: "Teacher notes, 4 pages · Exam /20",
+        lang: "en", dir: "ltr", tag: "EN", href: "art6-art-colors-picasso-v2.html" }
+    ],
+    pe: [
+      { title: "Football – v1", sub: "Teacher notes · Exam /20",
+        lang: "en", dir: "ltr", tag: "EN", href: "pe6-football-v1.html" }
+    ]
+  },
+  ara: {
+    pe: [
+      { title: "Basketball – v1", sub: "Teacher slides, 4 pages · Court, rules, referees",
+        lang: "en", dir: "ltr", tag: "EN", href: "pe7-basketball-v1.html" }
+    ],
+    art: [
+      { title: "Art and Colors – v3", sub: "Teacher notes, 2 pages · Exam /20",
+        lang: "en", dir: "ltr", tag: "EN", href: "art7-art-colors-v3.html" }
+    ],
+    arabic: [
+      { title: "درس اللغة العربية التفاعلي: العَاصِفَةُ",
+        lang: "ar", dir: "rtl", tag: "AR", href: "arabic-storm-lesson.html" },
+      { title: "فصل الشتاء — حفظ وإملاء",
+        lang: "ar", dir: "rtl", tag: "AR", href: "winter-memorization-dictation.html" },
+      { title: "كويز الوحدة الأولى", sub: "Book pages 8–26",
+        lang: "ar", dir: "rtl", tag: "AR", href: "arabic7-unit1-description.html" },
+      { title: "الوحدة الأولى: الوصف — v1", sub: "ص٢٩ و٣٢ وصورتان",
+        lang: "ar", dir: "rtl", tag: "AR", href: "arabic7-unit1-description-pages-v1.html" },
+      { title: "كتاب العربية — الوحدة ٢: السرد — v7", sub: "ص٤٠–٥٨ · امتحان ٢٤/١١/٢٠٢٦",
+        lang: "ar", dir: "rtl", tag: "AR", href: "arabic7-book-v7.html" }
+    ],
+    kurdish: [
+      { title: "دەنگ و پیت · برگە · پەیڤ · گرێ — v2", sub: "Lessons 1–5 + Reading · pp. 10–29, 84–96",
+        lang: "ku", dir: "rtl", tag: "KU", href: "kurdish7-deng-pit-birge-v2.html" },
+      { title: "کتێبا کوردی ٧ — ڕستە، پرس و زەینەب خان — v3", sub: "pp. 30–39, 101 · ئەرکێ ڕۆژانە ٠٢/١٢/٢٠٢٦",
+        lang: "ku", dir: "rtl", tag: "KU", href: "kurdish7-book-v3.html" }
+    ],
+    islamic: [
+      { title: "ئیسلامی ٧ — کتێب (ل.١١–٢٢) — v2", sub: "pp. 11–22 · کویز ٠٣/١٢/٢٠٢٦",
+        lang: "ku", dir: "rtl", tag: "KU", href: "islamic7-book-v2.html" }
+    ],
+    "social-studies": [
+      { title: "کتێبا کۆمەلایەتی ٧", sub: "Pages 12–58 · v37",
+        lang: "ku", dir: "rtl", tag: "KU", href: "komelayeti-7a-book-v37.html" }
+    ],
+    "social-value": [
+      { title: "دام و دەزگەهێن حکومەتێ و مولکێ گشتی — ئەزموون", sub: "Exam · 20 marks · Pages 12–27 · v3",
+        lang: "ku", dir: "rtl", tag: "KU", href: "komelayeti-7a-social-values-exam-20-v3.html" },
+      { title: "قۆناغێن پاراستنا مافێن مرۆڤی", sub: "Pages 34–37 · v2",
+        lang: "ku", dir: "rtl", tag: "KU", href: "karameyi-7a-mafen-mrovi-v2.html" }
+    ],
+    math: [
+      { title: "Mental Math — Lesson 1-1 – v1", sub: "Book pages 4–7",
+        lang: "en", dir: "ltr", tag: "EN", href: "math7-mental-math-1-1-v1.html" },
+      { title: "Powers — Lesson 1-2 – v1",
+        lang: "en", dir: "ltr", tag: "EN", href: "math7-powers-1-2-v1.html" },
+      { title: "Metric System — Lesson 1-3 – v1", sub: "Book pages 12–15",
+        lang: "en", dir: "ltr", tag: "EN", href: "math7-metric-system-1-3-v1.html" },
+      { title: "Scientific Notation — Lesson 1-4 – v1", sub: "Book pages 16–19",
+        lang: "en", dir: "ltr", tag: "EN", href: "math7-scientific-notation-1-4-v1.html" },
+      { title: "Order of Operations — Lesson 1-5 – v1", sub: "Book pages 20–24",
+        lang: "en", dir: "ltr", tag: "EN", href: "math7-order-of-operations-1-5-v1.html" },
+      { title: "Powers and Radicals — Lesson 1-6 – v2",
+        lang: "en", dir: "ltr", tag: "EN", href: "math7-powers-radicals-1-6-v2.html" },
+      { title: "Divisibility — Lesson 1-7 – v1", sub: "Book pages 30–31",
+        lang: "en", dir: "ltr", tag: "EN", href: "math7-divisibility-1-7-v1.html" },
+      { title: "Factoring Numbers — Lesson 1-7 – v1", sub: "Book pages 32–35",
+        lang: "en", dir: "ltr", tag: "EN", href: "math7-factoring-numbers-1-7-v1.html" },
+      { title: "Exam /20 — all lessons 1-1 to 1-7 – v2", sub: "7 tabs",
+        lang: "en", dir: "ltr", tag: "EN", href: "math7-exam-20-all-v2.html" },
+      { title: "Greatest Common Factor — Lesson 1-8 – v3", sub: "Book pages 36–39",
+        lang: "en", dir: "ltr", tag: "EN", href: "math7-greatest-common-factor-1-8-v3.html" },
+      { title: "Least Common Multiple (LCM) — Lesson 1-9 – v7", sub: "Book pages 40–43 · Book page, Learn, Exam /20, Summary",
+        lang: "en", dir: "ltr", tag: "EN", href: "math7-lcm-1-9-v7.html" },
+      { title: "Chapter 1 Review, Test and Test Prep – v1", sub: "Book pages 44–47 · Book page, Summary",
+        lang: "en", dir: "ltr", tag: "EN", href: "math7-chapter1-review-v1.html" },
+      { title: "Algebraic Expressions — Lesson 2-1 – v1", sub: "Book pages 50–53 · Book page, Learn, Summary",
+        lang: "en", dir: "ltr", tag: "EN", href: "math7-algebraic-expressions-2-1-v1.html" }
+    ],
+    science: [
+      { title: "Science 7 Book — Units 1–3 (Mastery Path) – v31", sub: "Book pages 8–61 · Path (Quiz Monday 23/11/2026 on top), Book page, Exam /20, Summary · v32",
+        lang: "en", dir: "ltr", tag: "EN", href: "science7-book-v32.html" }
+    ]
+  }
+};
+
+/* older versions, shown under "Previous versions" in a subject */
+var PREVIOUS = {
+  vina: {
+    math: [
+      { title: "Integers — Quiz book (pp. 54–86) – v4", sub: "Chapter 2 · Quiz Thursday 03/12/2026", lang: "en", dir: "ltr", tag: "EN", href: "math6-integers-book-v4.html" },
+      { title: "Integers — Quiz book (pp. 54–86) – v3", sub: "Chapter 2 · Quiz Thursday 03/12/2026", lang: "en", dir: "ltr", tag: "EN", href: "math6-integers-book-v3.html" },
+      { title: "Integers — Quiz book (pp. 54–86) – v2", sub: "Chapter 2 · Quiz Thursday 03/12/2026", lang: "en", dir: "ltr", tag: "EN", href: "math6-integers-book-v2.html" },
+      { title: "Integers — Quiz book (pp. 54–86) – v1", sub: "Chapter 2 · Quiz Thursday 03/12/2026", lang: "en", dir: "ltr", tag: "EN", href: "math6-integers-book-v1.html" }
+    ],
+    islamic: [
+      { title: "پەروەردەیا ئیسلامی ٦ — کتێب (ل.٧–٢٤) – v3", lang: "ku", dir: "rtl", tag: "KU", href: "islamic6-book-v3.html" },
+      { title: "پەروەردەیا ئیسلامی ٦ — کتێب (ل.٧–٢٤) – v2", lang: "ku", dir: "rtl", tag: "KU", href: "islamic6-book-v2.html" },
+      { title: "پەروەردەیا ئیسلامی ٦ — کتێب (ل.١٨–٢٤) – v1", lang: "ku", dir: "rtl", tag: "KU", href: "islamic6-book-v1.html" },
+      { title: "وانەیێن ئایینی – وانە ١ تا ٥ (ئەزموون ٢٠ نمرە) – v2", lang: "ku", dir: "rtl", tag: "KU", href: "islamic6-lessons-1-5-v2.html" }
+    ],
+    science: [
+      { title: "Science 6 Book — Sexual Reproduction in Flowering Plants – v19", sub: "Book pages 136–148", lang: "en", dir: "ltr", tag: "EN", href: "science6-book-v19.html" },
+      { title: "Science 6 Book — Sexual Reproduction in Flowering Plants – v18", sub: "Book pages 136–148", lang: "en", dir: "ltr", tag: "EN", href: "science6-book-v18.html" },
+      { title: "Science 6 Book — Sexual Reproduction in Insects – v17", sub: "Book pages 108–109", lang: "en", dir: "ltr", tag: "EN", href: "science6-book-v17.html" },
+      { title: "Science 6 Book — Vegetative Propagation – v16", sub: "Book pages 90–103", lang: "en", dir: "ltr", tag: "EN", href: "science6-book-v16.html" },
+      { title: "Science 6 Book — Vegetative Propagation – v15", sub: "Book pages 90–103", lang: "en", dir: "ltr", tag: "EN", href: "science6-book-v15.html" },
+      { title: "Science 6 Book — Vegetative Propagation – v14", sub: "Book pages 90–103", lang: "en", dir: "ltr", tag: "EN", href: "science6-book-v14.html" },
+      { title: "Science 6 Book — Vegetative Propagation – v13", sub: "Book pages 90–102", lang: "en", dir: "ltr", tag: "EN", href: "science6-book-v13.html" },
+      { title: "Science 6 Book — Vegetative Propagation – v12", sub: "Book pages 90–102", lang: "en", dir: "ltr", tag: "EN", href: "science6-book-v12.html" },
+      { title: "Science 6 Book — Vegetative Propagation – v11", sub: "Book pages 90–102", lang: "en", dir: "ltr", tag: "EN", href: "science6-book-v11.html" },
+      { title: "Science 6 Book — Vegetative Propagation – v10", sub: "Book pages 90–102", lang: "en", dir: "ltr", tag: "EN", href: "science6-book-v10.html" },
+      { title: "Science 6 Book — Vegetative Propagation – v9", sub: "Book pages 90–102", lang: "en", dir: "ltr", tag: "EN", href: "science6-book-v9.html" },
+      { title: "Science 6 Book — Vegetative Propagation – v8", sub: "Book pages 90–102", lang: "en", dir: "ltr", tag: "EN", href: "science6-book-v8.html" },
+      { title: "Science 6 Book — Vegetative Propagation – v7", sub: "Book pages 90–102", lang: "en", dir: "ltr", tag: "EN", href: "science6-book-v7.html" },
+      { title: "Science 6 Book — Vegetative Propagation – v6", sub: "Book pages 90–102", lang: "en", dir: "ltr", tag: "EN", href: "science6-book-v6.html" },
+      { title: "Science 6 Book — Vegetative Propagation – v5", sub: "Book pages 90–102", lang: "en", dir: "ltr", tag: "EN", href: "science6-book-v5.html" }
+    ],
+    "social-studies": [
+      { title: "کۆمەڵایەتی ٦ — کتێب – v4", sub: "ص٢٥–٣٩ (بێ ٢٨ و ٣٣)", lang: "ku", dir: "rtl", tag: "KU", href: "komelayeti-6a-book-v4.html" },
+      { title: "کۆمەڵایەتی ٦ — کتێب – v3", sub: "ص٢٥–٣٩ (بێ ٢٨ و ٣٣)", lang: "ku", dir: "rtl", tag: "KU", href: "komelayeti-6a-book-v3.html" },
+      { title: "کۆمەڵایەتی ٦ — کتێب – v2", sub: "ص٣١ و٣٤–٣٧", lang: "ku", dir: "rtl", tag: "KU", href: "komelayeti-6a-book-v2.html" },
+      { title: "شۆڕەش و ڕاپەڕینێن ساڵێن ١٩١٩-١٩٢٠ – v5", sub: "ص٣١", lang: "ku", dir: "rtl", tag: "KU", href: "komelayeti-6a-shorish-1919-1920-v5.html" },
+      { title: "شۆڕەش و ڕاپەڕینێن ساڵێن ١٩١٩-١٩٢٠ – v4", sub: "ص٣١", lang: "ku", dir: "rtl", tag: "KU", href: "komelayeti-6a-shorish-1919-1920-v4.html" }
+    ],
+    arabic: [
+      { title: "كتاب العربية (امتحان الخميس) — v10", lang: "ar", dir: "rtl", tag: "AR", href: "arabic6-book-v10.html" },
+      { title: "كتاب العربية (امتحان الخميس) — v9", lang: "ar", dir: "rtl", tag: "AR", href: "arabic6-book-v9.html" },
+      { title: "كتاب العربية (امتحان الخميس) — v8", lang: "ar", dir: "rtl", tag: "AR", href: "arabic6-book-v8.html" },
+      { title: "كتاب العربية (امتحان الخميس) — v7", lang: "ar", dir: "rtl", tag: "AR", href: "arabic6-book-v7.html" },
+      { title: "كتاب العربية (امتحان الخميس) — v6", lang: "ar", dir: "rtl", tag: "AR", href: "arabic6-book-v6.html" },
+      { title: "كتاب العربية (احترام الصغار للكبار ص ٥٠–٥١) — v5", lang: "ar", dir: "rtl", tag: "AR", href: "arabic6-book-v5.html" },
+      { title: "كتاب العربية (احترام الصغار للكبار) — v4", lang: "ar", dir: "rtl", tag: "AR", href: "arabic6-book-v4.html" },
+      { title: "كتاب العربية (احترام الصغار للكبار) — v3", lang: "ar", dir: "rtl", tag: "AR", href: "arabic6-book-v3.html" },
+      { title: "كتاب العربية (الوحدة ١ والوحدة ٢) — v1", lang: "ar", dir: "rtl", tag: "AR", href: "arabic6-book-v1.html" },
+      { title: "الكتاب (الوحدة ١ والوحدة ٢) — v3", lang: "ar", dir: "rtl", tag: "AR", href: "arabic6-exam-review-20-v3.html" },
+      { title: "الوحدة ١ (ص ١٠–٤٢) — v2", lang: "ar", dir: "rtl", tag: "AR", href: "arabic6-unit1-exam-review-20-v2.html" }
+    ]
+  },
+  ara: {
+    science: [
+      { title: "Science 7 Book — Units 1–3 – v31", sub: "Book pages 8–61", lang: "en", dir: "ltr", tag: "EN", href: "science7-book-v31.html" }
+    ],
+    arabic: [
+      { title: "كتاب العربية — الوحدة ٢: السرد — v6", sub: "ص٤٠–٥٨", lang: "ar", dir: "rtl", tag: "AR", href: "arabic7-book-v6.html" },
+      { title: "كتاب العربية — الوحدة ٢: السرد — v5", sub: "ص٤٠–٥٨", lang: "ar", dir: "rtl", tag: "AR", href: "arabic7-book-v5.html" },
+      { title: "كتاب العربية — الوحدة ٢: السرد — v4", sub: "ص٤٠–٥٨", lang: "ar", dir: "rtl", tag: "AR", href: "arabic7-book-v4.html" },
+      { title: "كتاب العربية — الوحدة ٢: السرد — v2", sub: "ص٤٠–٥٨", lang: "ar", dir: "rtl", tag: "AR", href: "arabic7-book-v2.html" },
+      { title: "كتاب العربية — الوحدة ٢: السرد — v1", sub: "ص٤٠–٥٨", lang: "ar", dir: "rtl", tag: "AR", href: "arabic7-book-v1.html" },
+      { title: "طعم الحرية — v5", sub: "ص٤٩–٥٤ · مفردات وأسئلة الشاعر", lang: "ar", dir: "rtl", tag: "AR", href: "arabic7-taam-alhurriya-v5.html" }
+    ],
+    "social-studies": [
+      { title: "کتێبا کۆمەلایەتی ٧ — v36", sub: "Pages 12–58", lang: "ku", dir: "rtl", tag: "KU", href: "komelayeti-7a-book-v36.html" },
+      { title: "کتێبا کۆمەلایەتی ٧ — v35", sub: "Pages 12–58", lang: "ku", dir: "rtl", tag: "KU", href: "komelayeti-7a-book-v35.html" },
+      { title: "کتێبا کۆمەلایەتی ٧ — v34", sub: "Pages 12–58", lang: "ku", dir: "rtl", tag: "KU", href: "komelayeti-7a-book-v34.html" },
+      { title: "کتێبا کۆمەلایەتی ٧ — v33", sub: "Pages 12–58", lang: "ku", dir: "rtl", tag: "KU", href: "komelayeti-7a-book-v33.html" },
+      { title: "کتێبا کۆمەلایەتی ٧ — v32", sub: "Pages 12–58", lang: "ku", dir: "rtl", tag: "KU", href: "komelayeti-7a-book-v32.html" },
+      { title: "کتێبا کۆمەلایەتی ٧ — v31", sub: "Pages 12–58", lang: "ku", dir: "rtl", tag: "KU", href: "komelayeti-7a-book-v31.html" },
+      { title: "کتێبا کۆمەلایەتی ٧ — v30", sub: "Pages 12–58", lang: "ku", dir: "rtl", tag: "KU", href: "komelayeti-7a-book-v30.html" },
+      { title: "کتێبا کۆمەلایەتی ٧ — v29", sub: "Pages 12–58", lang: "ku", dir: "rtl", tag: "KU", href: "komelayeti-7a-book-v29.html" },
+      { title: "کتێبا کۆمەلایەتی ٧ — v28", sub: "Pages 12–58", lang: "ku", dir: "rtl", tag: "KU", href: "komelayeti-7a-book-v28.html" },
+      { title: "کتێبا کۆمەلایەتی ٧ — v27", sub: "Pages 12–58", lang: "ku", dir: "rtl", tag: "KU", href: "komelayeti-7a-book-v27.html" },
+      { title: "کتێبا کۆمەلایەتی ٧ — v26", sub: "Pages 12–58", lang: "ku", dir: "rtl", tag: "KU", href: "komelayeti-7a-book-v26.html" },
+      { title: "کتێبا کۆمەلایەتی ٧ — v25", sub: "Pages 12–58", lang: "ku", dir: "rtl", tag: "KU", href: "komelayeti-7a-book-v25.html" },
+      { title: "کتێبا کۆمەلایەتی ٧ — v24", sub: "Pages 12–58", lang: "ku", dir: "rtl", tag: "KU", href: "komelayeti-7a-book-v24.html" },
+      { title: "کتێبا کۆمەلایەتی ٧ — v23", sub: "Pages 12–58", lang: "ku", dir: "rtl", tag: "KU", href: "komelayeti-7a-book-v23.html" },
+      { title: "کتێبا کۆمەلایەتی ٧ — v22", sub: "Pages 12–58", lang: "ku", dir: "rtl", tag: "KU", href: "komelayeti-7a-book-v22.html" },
+      { title: "کتێبا کۆمەلایەتی ٧ — v21", sub: "Pages 12–58", lang: "ku", dir: "rtl", tag: "KU", href: "komelayeti-7a-book-v21.html" },
+      { title: "کتێبا کۆمەلایەتی ٧ — v20", sub: "Pages 12–58", lang: "ku", dir: "rtl", tag: "KU", href: "komelayeti-7a-book-v20.html" },
+      { title: "کتێبا کۆمەلایەتی ٧ — v19", sub: "Pages 12–58", lang: "ku", dir: "rtl", tag: "KU", href: "komelayeti-7a-book-v19.html" },
+      { title: "کتێبا کۆمەلایەتی ٧ — v18", sub: "Pages 12–68", lang: "ku", dir: "rtl", tag: "KU", href: "komelayeti-7a-book-v18.html" },
+      { title: "کتێبا کۆمەلایەتی ٧ — v17", sub: "Pages 12–68", lang: "ku", dir: "rtl", tag: "KU", href: "komelayeti-7a-book-v17.html" },
+      { title: "کتێبا کۆمەلایەتی ٧ — v16", sub: "Pages 12–68", lang: "ku", dir: "rtl", tag: "KU", href: "komelayeti-7a-book-v16.html" },
+      { title: "کتێبا کۆمەلایەتی ٧ — v15", sub: "Pages 12–68", lang: "ku", dir: "rtl", tag: "KU", href: "komelayeti-7a-book-v15.html" },
+      { title: "کتێبا کۆمەلایەتی ٧ — v14", sub: "Pages 12–60", lang: "ku", dir: "rtl", tag: "KU", href: "komelayeti-7a-book-v14.html" },
+      { title: "کتێبا کۆمەلایەتی ٧ — v13", sub: "Pages 12–60", lang: "ku", dir: "rtl", tag: "KU", href: "komelayeti-7a-book-v13.html" },
+      { title: "کتێبا کۆمەلایەتی ٧ — v12", sub: "Pages 12–60", lang: "ku", dir: "rtl", tag: "KU", href: "komelayeti-7a-book-v12.html" }
+    ],
+    kurdish: [
+      { title: "کتێبا کوردی ٧ — ڕستە، پرس و زەینەب خان — v2", sub: "pp. 30–39, 101", lang: "ku", dir: "rtl", tag: "KU", href: "kurdish7-book-v2.html" },
+      { title: "کتێبا کوردی ٧ — ڕستەیا ڕاگەهاندنێ و پرس — v1", sub: "pp. 30–39", lang: "ku", dir: "rtl", tag: "KU", href: "kurdish7-book-v1.html" },
+      { title: "دەنگ و پیت · برگە — v1", sub: "Lessons 1–2 · pp. 10–20", lang: "ku", dir: "rtl", tag: "KU", href: "kurdish7-deng-pit-birge-v1.html" }
+    ],
+    islamic: [
+      { title: "ئیسلامی ٧ — کتێب (ل.١١–٢٢) — v1", lang: "ku", dir: "rtl", tag: "KU", href: "islamic7-book-v1.html" },
+      { title: "وانەیێن ئایینی – ڕاهێنانێن ئاڤاکرنێ", lang: "ku", dir: "rtl", tag: "KU", href: "religion-lesson.html" },
+      { title: "وانەیێن ئایینی — v2", lang: "ku", dir: "rtl", tag: "KU", href: "lesson-v2.html" },
+      { title: "وانەیێن ئایینی — v1", lang: "ku", dir: "rtl", tag: "KU", href: "lesson-v1.html" }
+    ]
+  }
+};
+
+/* banner pictures for a student's subjects (file in img/<student>/<subject>.jpg) */
+var BANNERS = {
+  vina: ["reading-writing","music","pe","kurdish","english","arabic","islamic","math","science","social-studies","social-value","ict","art"],
+  ara: ["reading-writing","music","pe","kurdish","english","arabic","islamic","math","science","social-studies","social-value","ict","art"]
+};
+
+var STUDENTS = {
+  vina: { name: "Vina", grade: "Grade 6", theme: "vina" },
+  ara:  { name: "Ara",  grade: "Grade 7", theme: "ara" }
+};
+
+/* build DATA: subjects with lessons first, then the rest in the list order */
+var DATA = {};
+Object.keys(STUDENTS).forEach(function (sid) {
+  var st = STUDENTS[sid], subs = SUBJECTS.map(function (s) {
+    return {
+      id: s.id, title: s.title, native: s.native, nativeLang: s.nativeLang,
+      lessons: (LESSONS[sid] && LESSONS[sid][s.id]) || [],
+      previous: (PREVIOUS[sid] && PREVIOUS[sid][s.id]) || []
+    };
+  });
+  var withL = subs.filter(function (x) { return x.lessons.length; });
+  var empty = subs.filter(function (x) { return !x.lessons.length; });
+  DATA[sid] = { name: st.name, grade: st.grade, theme: st.theme, subjects: withL.concat(empty) };
+});
+
+var app = document.getElementById("app");
+var hint = document.getElementById("hint");
+
+function el(tag, attrs, children) {
+  var n = document.createElement(tag);
+  for (var k in (attrs || {})) {
+    if (k === "text") n.textContent = attrs[k]; else n.setAttribute(k, attrs[k]);
+  }
+  (children || []).forEach(function (c) { if (c) n.appendChild(c); });
+  return n;
+}
+function backLink(href, label) {
+  return el("a", { "class": "back", href: href, text: "← " + label });
+}
+function wrapHref(h, who) {
+  if (!who || !/^[\w.-]+\.html$/.test(h) || /^(science7-book|science6-book|komelayeti-6a|komelayeti-7a-book|kurdish7-book|kurdish6-book|arabic6-book|arabic7-book|monitor|index)/.test(h)) return h;
+  return "lesson.html?f=" + encodeURIComponent(h) + "&w=" + who;
+}
+function lessonLink(l, who) {
+  var t = el("span", { "class": "title", lang: l.lang }, []);
+  t.appendChild(document.createTextNode(l.title));
+  if (l.sub) t.appendChild(el("span", { "class": "sub", text: l.sub }));
+  return el("a", { "class": "lesson", href: wrapHref(l.href, who), dir: l.dir }, [
+    t, el("span", { "class": "tag", text: l.tag })
+  ]);
+}
+
+function viewHome() {
+  hint.textContent = "Choose a student";
+  document.title = "Ara & Vina — Lessons";
+  var grid = el("div", { "class": "grid" }, []);
+  ["vina", "ara"].forEach(function (id) {
+    var s = DATA[id];
+    grid.appendChild(el("a", { "class": "card " + s.theme, href: "#" + id }, [
+      el("span", {}, [
+        el("span", { "class": "name", text: s.name }),
+        el("br"),
+        el("span", { "class": "meta", text: s.grade })
+      ]),
+      el("span", { "class": "arrow", text: "›", "aria-hidden": "true" })
+    ]));
+  });
+  if (window.parentsCard) grid.appendChild(window.parentsCard());
+  function tn(lang, dir, title, text) {
+    return el("div", { "class": "tn", lang: lang, dir: dir }, [
+      el("h3", { text: title }), el("p", { text: text })
+    ]);
+  }
+  grid.appendChild(el("div", { "class": "thanks" }, [
+    tn("en", "ltr", "A word of thanks",
+      "I truly appreciate the hard work and dedication that teachers give every day. These lessons are my small contribution to support their effort, and a humble thank-you for all they do. With my thanks and best wishes for success to all teachers and students."),
+    tn("ar", "rtl", "كلمة شكر",
+      "أُقدِّر جهد المعلمين وتعبهم كل يوم، وهذه الدروس مساعدة صغيرة مني لهم تقديراً لجهدهم، مع الشكر وخالص التوفيق لجميع المعلمين والطلاب."),
+    tn("ku", "rtl", "پەیڤەکا سوپاسیێ",
+      "ئەز ڕێزێ ل ماندیبوون و ڕەنجێن هەمی مامۆستایان دگرم. ئەڤ وانە هاریکارییەکا بچویکە ژ من بۆ وان. سوپاسی و سەرکەفتن بۆ هەمی مامۆستا و قوتابیان.")
+    , el("p", { "class": "sign", dir: "ltr", text: "\u2014 Mahir Chalky" })
+  ]));
+  app.replaceChildren(grid);
+}
+
+
+/* ---- Tasks list (Vina): tomorrow's subjects first; homework status read from each lesson's own saved progress ---- */
+var TIMETABLE = { vina: {
+  0: ["kurdish","science","english","arabic","islamic","math","social-value"],
+  1: ["science","english","math","art","pe","islamic","arabic"],
+  2: ["kurdish","english","social-studies","math","ict","science","reading-writing"],
+  3: ["kurdish","music","pe","science","math","english","arabic"],
+  4: ["social-studies","english","arabic","kurdish","science","social-value","math"] },
+  ara: {
+  0: ["arabic","science","music","math","social-studies","kurdish","english"],
+  1: ["science","kurdish","math","reading-writing","social-studies","social-value","english"],
+  2: ["arabic","social-value","pe","math","kurdish","english","science"],
+  3: ["ict","science","art","english","arabic","kurdish","math"],
+  4: ["english","arabic","social-studies","math","science","english","islamic"] } };
+var HOMEWORK = { vina: {
+  "science": { title: "Science — Sexual Reproduction in Flowering Plants (pp. 139, 140, 142)", href: "science6-book-v23.html", key: "sci6-vegprop-progress-v1", get: function (o) { return o && o.PS && o.PS.hw; } },
+  "social-studies": { title: "Social Studies — ئەزموونا کۆمەڵایەتی (ل.٢٥–٣٩، بێ ٢٨ و ٣٣)", href: "komelayeti-6a-book-v5.html", key: "soc6-p25-progress-v1", get: function (o) { return o && o.PS && o.PS.hw; } },
+  "islamic": { title: "Islamic \u2014 \u0648\u0627\u0646\u06d5\u06cc\u0627 \u0666 \u0648 \u0667 (\u0644.\u0661\u0668\u2013\u0662\u0664)", href: "islamic6-book-v4.html", key: "is6-book-progress-v1", first: true, get: function (o) { return o && o.PS && o.PS.hw; } },
+  "arabic": { title: "Arabic — Dictation: سمير (Sunday 06/12)", href: "arabic6-samir-dictation-v6.html", key: "ar6-samir-dictation-v1", first: true, get: function (o) { return o; } },
+  "kurdish": { title: "Kurdish \u2014 \u0698\u06cc\u0631\u06cc\u06cc\u0627 \u062f\u06d5\u0633\u062a\u06a9\u0631\u062f \u0648 \u0695\u06ce\u0632\u0645\u0627\u0646 (pp. 36\u201347)", href: "kurdish6-book-v2.html", key: "kur6-p36-progress-v1", first: true, get: function (o) { return o && o.PS && o.PS.hw; } },
+  "math": { title: "Math \u2014 Integers quiz Thu 03/12 (pp. 54\u201386)", href: "math6-integers-book-v5.html", key: "vm6-progress-v1", first: true, get: function (o) { return o && o.PS && o.PS.hw; } }
+},
+  ara: {
+  "science": { title: "Science \u2014 Units 1\u20133", href: "science7-book-v32.html", key: "", plain: true, get: function () { return null; } },
+  "social-studies": { title: "Social Studies \u2014 exam review (pp. 42\u201357, without 55)", href: "komelayeti-7a-book-v37.html", key: "soc7-book-progress-v1", get: function (o) { return o && o.PS && o.PS.hw; } },
+  "arabic": { title: "Arabic \u2014 \u0627\u0644\u0648\u062d\u062f\u0629 \u0662 \u0627\u0644\u0633\u0631\u062f (pp. 40\u201358)", href: "arabic7-book-v7.html", key: "ar7-book-progress-v1", first: true, get: function (o) { return o && o.PS && o.PS.hw; } },
+  "kurdish": { title: "Kurdish \u2014 \u0632\u06d5\u06cc\u0646\u06d5\u0628 \u062e\u0627\u0646 (\u06a9\u0686\u06d5 \u06a9\u0648\u0631\u062f) (p. 101)", href: "kurdish7-book-v3.html", key: "kur7-p30-progress-v1", first: true, get: function (o) { return o && o.PS && o.PS.hw; } }
+,
+  "islamic": { title: "Islamic \u2014 \u0643\u0648\u064a\u0632 \u0662\u0663/\u0661\u0662 (\u0635 \u0661\u0661\u2013\u0662\u0662)", href: "islamic7-book-v2.html", key: "isl7-progress-v1", first: true, get: function (o) { return o && o.PS && o.PS.hw; } }
+} };
+var DAYN = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+var EXAMS = { vina: [ { date: "2026-12-06", sid: "arabic", name: "Arabic dictation", sub: "Sunday 06/12/2026 · سمير (الفقرة الأولى)", href: "arabic6-samir-dictation-v6.html" }, { date: "2026-11-23", sid: "islamic", name: "Islamic quiz", sub: "Monday 23/11/2026 \u00b7 Lessons 6\u20137 (pp. 18\u201324)", href: "islamic6-book-v4.html" }, { date: "2026-11-25", sid: "kurdish", name: "Kurdish quiz", sub: "Wednesday 25/11/2026 \u00b7 pp. 36\u201347", href: "kurdish6-book-v2.html" }, { date: "2026-11-26", sid: "arabic", name: "Arabic exam", sub: "Thursday 26/11/2026 \u00b7 pp. 46\u201353 + exercises pp. 60\u201366 + dictation p. 48", href: "arabic6-book-v11.html" }, { date: "2026-11-29", sid: "science", name: "Science quiz", sub: "Sunday 29/11/2026 \u00b7 pp. 90\u2013103", href: "science6-book-v16.html" }, { date: "2026-12-01", sid: "social-studies", name: "Social Studies quiz", sub: "Tuesday 01/12/2026 \u00b7 pp. 25\u201339 (without 28 and 33)", href: "komelayeti-6a-book-v5.html" }, { date: "2026-12-03", sid: "math", name: "Math quiz", sub: "Thursday 03/12/2026 \u00b7 pp. 54\u201386 (Integers)", href: "math6-integers-book-v5.html" } ], ara: [ { date: "2026-11-23", sid: "science", name: "Science quiz", sub: "Monday 23/11/2026 \u00b7 Unit 3, Sections 1\u20132", href: "science7-book-v32.html" }, { date: "2026-11-24", sid: "arabic", name: "Arabic exam", sub: "Tuesday 24/11/2026 \u00b7 Unit 2 (pp. 40\u201358)", href: "arabic7-book-v2.html" }, { date: "2026-11-25", sid: "kurdish", name: "Kurdish quiz", sub: "Wednesday 25/11/2026 \u00b7 pp. 30\u201339", href: "kurdish7-book-v1.html" }, { date: "2026-12-03", sid: "islamic", name: "Islamic quiz", sub: "Thursday 03/12/2026 \u00b7 pp. 11\u201322", href: "islamic7-book-v2.html" }, { date: "2026-12-06", sid: "social-studies", name: "Social Studies quiz", sub: "Sunday 06/12/2026 \u00b7 pp. 42\u201357 (without 55)", href: "komelayeti-7a-book-v37.html" } ] };
+/* Rule (23/11/2026): from 12:00 noon the list shows the NEXT school day, and keeps it until 12:00 noon of the following day.
+   Before 12:00 it still shows the current day (so after midnight it does not jump ahead). Fri/Sat are skipped. */
+function firstSchoolDate() {
+  var d = new Date(), k = d.getHours() >= 12 ? 1 : 0;
+  for (; k <= 9; k++) {
+    var x = new Date(d.getFullYear(), d.getMonth(), d.getDate() + k), wd = x.getDay();
+    if (wd !== 5 && wd !== 6) return x;
+  }
+}
+function dateKey(x) { return x.getFullYear() + "-" + p2(x.getMonth() + 1) + "-" + p2(x.getDate()); }
+function relDay(x) {
+  var t = new Date(), a = new Date(t.getFullYear(), t.getMonth(), t.getDate()), diff = Math.round((x - a) / 86400000);
+  return diff === 0 ? "Today" : (diff === 1 ? "Tomorrow" : "Next");
+}
+function pendingExams(id) {
+  var first = dateKey(firstSchoolDate());
+  return (EXAMS[id] || []).filter(function (x) { return x.date >= first; });
+}
+function p2(n) { return (n < 10 ? "0" : "") + n; }
+function hwState(h) {
+  var v = null;
+  try { var raw = localStorage.getItem(h.key); if (raw) v = h.get(JSON.parse(raw)); } catch (e) {}
+  return v && v.done ? v : null;
+}
+function tasksData(id) {
+  var tt = TIMETABLE[id]; if (!tt) return null;
+  var d = new Date(), shown = 0, days = [], k0 = d.getHours() >= 12 ? 1 : 0;
+  for (var k = k0; k <= 12 && shown < 5; k++) {
+    var x = new Date(d.getFullYear(), d.getMonth(), d.getDate() + k), wd = x.getDay();
+    if (wd === 5 || wd === 6) continue;
+    var first = shown === 0; shown++;
+    var seen = {}, hw = [], rows = [];
+    tt[wd].forEach(function (sid) {
+      if (seen[sid]) return; seen[sid] = 1;
+      var h = (HOMEWORK[id] || {})[sid], sub = SUBJECTS.filter(function (z) { return z.id === sid; })[0];
+      if (h) { var r = { sid: sid, h: h, st: hwState(h) }; hw.push(r); rows.push(r); }
+      else rows.push({ sid: sid, name: sub ? sub.title : sid });
+    });
+    hw.sort(function (a, b) { return (b.h.first ? 1 : 0) - (a.h.first ? 1 : 0); });
+    rows = rows.map(function (r, i) { return { r: r, i: i }; }).sort(function (a, b) {
+      var ka = a.r.h ? (a.r.h.first ? 0 : 1) : 2, kb = b.r.h ? (b.r.h.first ? 0 : 1) : 2;
+      return ka !== kb ? ka - kb : a.i - b.i;
+    }).map(function (o) { return o.r; });
+    days.push({ key: x.getFullYear() + "-" + p2(x.getMonth() + 1) + "-" + p2(x.getDate()), first: first, rel: relDay(x), label: DAYN[wd] + " " + p2(x.getDate()) + "/" + p2(x.getMonth() + 1) + "/" + x.getFullYear(), hw: hw, rows: rows });
+  }
+  return days;
+}
+function tasksCard(id) {
+  var days = tasksData(id); if (!days) return null;
+  var pend = 0, tot = 0, names = [];
+  if (days[0]) days[0].hw.forEach(function (r) { tot++; if (!r.st) { pend++; names.push(r.h.title.split(" \u2014 ")[0]); } });
+  var ex = pendingExams(id);
+  var rl = days[0] ? days[0].rel : "";
+  var meta = !days[0] ? "Nothing yet" : (tot ? (pend ? rl + ": " + names.join(", ") : rl + ": all done \u2713") : "No homework yet for " + rl.toLowerCase());
+  if (ex.length) meta = "Quiz: " + ex[0].name + " \u00b7 " + meta;
+  var badge = el("span", { "class": "tbadge" + (tot && !pend && !ex.length ? " ok" : ""), text: ex.length ? String(pend + ex.length) : (tot ? (pend ? String(pend) : "\u2713") : "\u2013") });
+  return el("a", { "class": "card subject tcard", href: "#" + id + "/tasks" }, [
+    el("span", {}, [el("span", { "class": "name", text: "Tasks" }), el("span", { "class": "meta", text: meta })]),
+    badge
+  ]);
+}
+function marksCfg() {
+  try {
+    var p = JSON.parse(localStorage.getItem("bk-parent-v1") || "null");
+    if (p && p.cfg && p.cfg.repo && p.cfg.token) return p.cfg;
+    var d = JSON.parse(localStorage.getItem("bk-device-v1") || "null");
+    if (d && d.repo && d.token) return d;
+  } catch (e) {}
+  return null;
+}
+function loadMarkMap() {
+  var c = marksCfg(); if (!c) return Promise.resolve({});
+  return fetch((c.api || "https://api.github.com") + "/repos/" + c.repo + "/contents/reports/parent-marks.json?t=" + Date.now(),
+    { headers: { "Authorization": "Bearer " + c.token, "Accept": "application/vnd.github+json" }, cache: "no-store" })
+    .then(function (r) { if (!r.ok) return {}; return r.json().then(function (j) { return JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\n/g, ""))))) || {}; }); })
+    .catch(function () { return {}; });
+}
+function applyMarks(root) {
+  loadMarkMap().then(function (m) {
+    root.querySelectorAll("[data-mk]").forEach(function (n) {
+      if (!m[n.getAttribute("data-mk")] || n.querySelector(".mkb")) return;
+      n.classList.add("mk");
+      var sn = n.querySelector(".sn"); if (sn) sn.insertBefore(el("span", { "class": "mkb", text: "\u2713 " }), sn.firstChild);
+    });
+  });
+}
+function viewTasks(id) {
+  var s = DATA[id], days = tasksData(id);
+  if (!days) return viewStudent(id);
+  hint.textContent = s.name + " \u00b7 Tasks";
+  document.title = s.name + " \u2014 Tasks";
+  var wrap = el("div", { "class": "theme-" + s.theme + " tpage" }, [
+    el("div", { "class": "crumbs" }, [backLink("#" + id, s.name), el("span", { "class": "where", text: s.name + " \u203a Tasks" })]),
+    el("h2", { "class": "view-title", text: "Tasks" })
+  ]);
+  pendingExams(id).forEach(function (x) {
+    wrap.appendChild(el("div", { "class": "day" }, [document.createTextNode("Upcoming exam")]));
+    var g0 = el("div", { "class": "tgrid" }, []);
+    g0.appendChild(el("a", { "class": "task now", href: x.href, "data-mk": "exam:" + x.date + ":" + id + ":" + x.sid }, [
+      el("span", {}, [el("span", { "class": "sn", dir: "ltr", text: x.name }), el("span", { "class": "ss", text: x.sub })]),
+      el("span", { "class": "st", text: "Study now" })
+    ]));
+    wrap.appendChild(g0);
+  });
+  var more = null;
+  days.forEach(function (dy) {
+    var box = wrap;
+    if (!dy.first) {
+      if (!more) { more = el("details", { "class": "tmore" }, [el("summary", { text: "Upcoming days" })]); wrap.appendChild(more); }
+      box = more;
+    }
+    box.appendChild(el("div", { "class": "day" }, [document.createTextNode(dy.label), dy.first ? el("small", { text: dy.rel }) : null].filter(Boolean)));
+    var g = el("div", { "class": "tgrid" }, []);
+    dy.rows.forEach(function (r) {
+      if (!r.h) {
+        g.appendChild(el("div", { "class": "task none", "data-mk": dy.key + ":" + id + ":" + r.sid }, [el("span", { "class": "sn", dir: "ltr", text: r.name }), el("span", { "class": "st", text: "No lesson" })]));
+        return;
+      }
+      var st = r.st;
+      g.appendChild(el("a", { "class": "task " + (st ? "done" : "now"), href: r.h.href, "data-mk": dy.key + ":" + id + ":" + r.sid }, [
+        el("span", {}, [el("span", { "class": "sn", dir: "ltr", text: r.h.title.split(" \u2014 ")[0] }), el("span", { "class": "ss", dir: "auto", text: r.h.title.split(" \u2014 ")[1] || "" })]),
+        el("span", { "class": "st", text: st ? "\u2713 " + st.score + " / " + st.n : (r.h.plain ? "Open" : "Study now") })
+      ]));
+    });
+    box.appendChild(g);
+  });
+  app.replaceChildren(wrap);
+  applyMarks(wrap);
+}
+
+function viewStudent(id) {
+  var s = DATA[id];
+  hint.textContent = s.name + " · " + s.grade;
+  document.title = s.name + " — Lessons";
+  var wrap = el("div", { "class": "theme-" + s.theme }, [
+    el("div", { "class": "crumbs" }, [onlyStudent() ? el("span", {}) : backLink("#", "Home"), el("span", { "class": "where", text: s.name + " · " + s.grade })]),
+    el("h2", { "class": "view-title", text: "Choose a subject" })
+  ]);
+  var grid = el("div", { "class": "grid" }, []);
+  var tc = tasksCard(id); if (tc) grid.appendChild(tc);
+  s.subjects.forEach(function (sub) {
+    if ((BANNERS[id] || []).indexOf(sub.id) > -1) {
+      var cnt = sub.lessons.length;
+      grid.appendChild(el("a", { "class": "card subject pic", href: "#" + id + "/" + sub.id, "aria-label": sub.title + " — " + (cnt ? cnt + (cnt === 1 ? " lesson" : " lessons") : "No lessons yet") }, [
+        el("img", { src: "img/" + id + "/" + sub.id + ".jpg", alt: sub.title, loading: "lazy" }),
+        el("span", { "class": "count", text: cnt ? (cnt + (cnt === 1 ? " lesson" : " lessons")) : "No lessons yet" })
+      ]));
+      return;
+    }
+    var left = el("span", {}, [el("span", { "class": "name", text: sub.title })]);
+    if (sub.native) {
+      left.appendChild(el("br"));
+      left.appendChild(el("span", { "class": "native", lang: sub.nativeLang, text: sub.native }));
+    }
+    left.appendChild(el("br"));
+    var n = sub.lessons.length;
+    left.appendChild(el("span", { "class": "meta", text: n ? (n + (n === 1 ? " lesson" : " lessons")) : "No lessons yet" }));
+    grid.appendChild(el("a", { "class": "card subject", href: "#" + id + "/" + sub.id }, [
+      left, el("span", { "class": "arrow", text: "›", "aria-hidden": "true" })
+    ]));
+  });
+  wrap.appendChild(grid);
+  app.replaceChildren(wrap);
+}
+
+function viewSubject(id, subId) {
+  var s = DATA[id];
+  var sub = s.subjects.filter(function (x) { return x.id === subId; })[0];
+  if (!sub) return viewStudent(id);
+  hint.textContent = s.name + " · " + sub.title;
+  document.title = s.name + " — " + sub.title;
+  var wrap = el("div", { "class": "theme-" + s.theme }, [
+    el("div", { "class": "crumbs" }, [
+      backLink("#" + id, s.name),
+      el("span", { "class": "where", text: s.name + " › " + sub.title })
+    ]),
+    el("h2", { "class": "view-title", text: sub.title })
+  ]);
+  var grid = el("div", { "class": "grid" }, []);
+  sub.lessons.forEach(function (l) { grid.appendChild(lessonLink(l, id)); });
+  if (!sub.lessons.length) grid.appendChild(el("p", { "class": "empty", text: "No lessons yet. They will appear here once they are added." }));
+  wrap.appendChild(grid);
+  if (sub.previous && sub.previous.length) {
+    wrap.appendChild(el("h3", { "class": "prev", text: "Previous versions" }));
+    var pl = el("div", { "class": "prev-list" }, []);
+    sub.previous.forEach(function (l) { pl.appendChild(lessonLink(l, id)); });
+    wrap.appendChild(pl);
+  }
+  app.replaceChildren(wrap);
+}
+
+function onlyStudent() {
+  try {
+    if (localStorage.getItem("bk-parent-v1")) return null;
+    var d = JSON.parse(localStorage.getItem("bk-device-v1") || "null");
+    if (!d || d.role !== "student") return null;
+    var w = String(d.who || "").toLowerCase();
+    if (/vina|fina|\u0641\u064a\u0646\u0627/.test(w)) return "vina";
+    if (/^ara$|\bara\b|\u0622\u0631\u0627|\u0627\u0631\u0627|\u0626\u0627\u0631\u0627/.test(w)) return "ara";
+  } catch (e) {}
+  return null;
+}
+function route() {
+  var h = decodeURIComponent((location.hash || "").replace(/^#\/?/, ""));
+  var parts = h.split("/");
+  var only = onlyStudent();
+  if (only && DATA[only]) {
+    if (parts[0] !== only) { parts = [only]; history.replaceState(null, "", "#" + only); }
+  }
+  if (parts[0] && DATA[parts[0]]) {
+    if (parts[1] === "tasks") viewTasks(parts[0]); else if (parts[1]) viewSubject(parts[0], parts[1]); else viewStudent(parts[0]);
+  } else {
+    viewHome();
+  }
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", route);
+if (window.hubGate) window.hubGate();
+route();
+</script>
+</body>
+</html>
