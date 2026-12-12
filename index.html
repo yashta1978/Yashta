@@ -97,6 +97,7 @@ a.card.tcard .meta{display:block;margin-top:4px;font-size:14px;color:#6b4a00}
 .tgrid{display:grid;gap:10px}
 a.task{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;padding:10px 16px;border-radius:14px;background:#fff;border:2px solid #d8dee6;color:#222;text-decoration:none}
 a.task .sn{font-weight:700;font-size:17px}a.task .ss{display:block;font-size:13px;color:#666;font-weight:500;margin-top:2px}
+.task.done{border-color:#16a34a;background:#f0fdf4}.task.done .st{color:#15803d;border:1.5px solid #16a34a}.texams{gap:8px}.texams .task{min-height:0;padding:8px 14px}.texams .sn{font-size:16px}.texams .ss{font-size:12.5px;margin-top:1px}
 a.task.now{border-color:#f59e0b;background:#fff7e6}a.task.done{border-color:#16a34a;background:#f0fdf4}
 .task .st{font-weight:800;font-size:15px;white-space:nowrap;padding:6px 12px;border-radius:999px;background:#fff}
 a.task.now .st{color:#b45309;border:1.5px solid #f59e0b}a.task.done .st{color:#15803d;border:1.5px solid #16a34a}
@@ -725,6 +726,14 @@ function pendingExams(id) {
   if (!list.length) return [];
   return list.filter(function (x) { return x.date === list[0].date; });
 }
+function shortSub(t) { return String(t).replace(" \u00b7 Pages to be announced", ""); }
+function allExams(id) {
+  /* Every exam stays in the list, ordered by date. After 10:00 on its day it turns green ("Finished"). */
+  var now = new Date();
+  return (EXAMS[id] || []).map(function (x, i) { return { x: x, i: i }; })
+    .sort(function (a, b) { return a.x.date < b.x.date ? -1 : (a.x.date > b.x.date ? 1 : a.i - b.i); })
+    .map(function (o) { return { x: o.x, fin: examEnd(o.x.date) <= now }; });
+}
 function finishedExams(id) {
   var now = new Date();
   return (EXAMS[id] || []).map(function (x, i) { return { x: x, i: i }; }).filter(function (o) { return examEnd(o.x.date) <= now; })
@@ -815,33 +824,25 @@ function viewTasks(id) {
     el("div", { "class": "crumbs" }, [backLink("#" + id, s.name), el("span", { "class": "where", text: s.name + " \u203a Tasks" })]),
     el("h2", { "class": "view-title", text: "Tasks" })
   ]);
-  var exs = pendingExams(id), exBox = wrap, exMore = null;
-  exs.forEach(function (x, xi) {
-    if (xi === 0) wrap.appendChild(el("div", { "class": "day" }, [document.createTextNode("Upcoming exams")]));
-    if (xi >= 2) {
-      if (!exMore) { exMore = el("details", { "class": "tmore" }, [el("summary", { text: "More exams (" + (exs.length - 2) + ")" })]); wrap.appendChild(exMore); }
-      exBox = exMore;
-    }
-    var g0 = el("div", { "class": "tgrid" }, []);
-    if (x.href) g0.appendChild(el("a", { "class": "task now", href: x.href, "data-mk": "exam:" + x.date + ":" + id + ":" + x.sid }, [
-      el("span", {}, [el("span", { "class": "sn", dir: "ltr", text: x.name }), el("span", { "class": "ss", text: x.sub })]),
-      el("span", { "class": "st", text: "Study now" })
-    ]));
-    else g0.appendChild(el("div", { "class": "task none", "data-mk": "exam:" + x.date + ":" + id + ":" + x.sid }, [
-      el("span", {}, [el("span", { "class": "sn", dir: "ltr", text: x.name, style: "display:block" }), el("span", { "class": "ss", text: x.sub, style: "display:block" })]),
-      el("span", { "class": "st", text: "Soon" })
-    ]));
-    exBox.appendChild(g0);
-  });
-  var fin = finishedExams(id);
-  if (fin.length) {
-    var fd = el("details", { "class": "tmore" }, [el("summary", { text: "Finished exams (" + fin.length + ")" })]);
-    var fg = el("div", { "class": "tgrid" }, []);
-    fin.forEach(function (x) {
-      var kids = [el("span", {}, [el("span", { "class": "sn", dir: "ltr", text: x.name, style: "display:block" }), el("span", { "class": "ss", text: x.sub.split(" \u00b7 ")[0], style: "display:block" })]), el("span", { "class": "st", text: "\u2713 Done" })];
-      fg.appendChild(x.href ? el("a", { "class": "task done", href: x.href }, kids) : el("a", { "class": "task done" }, kids));
+  var exs = allExams(id);
+  if (exs.length) {
+    wrap.appendChild(el("div", { "class": "day" }, [document.createTextNode("Exams")]));
+    var g0 = el("div", { "class": "tgrid texams" }, []);
+    exs.forEach(function (o) {
+      var x = o.x, mk = "exam:" + x.date + ":" + id + ":" + x.sid;
+      if (o.fin) {
+        var kids = [el("span", {}, [el("span", { "class": "sn", dir: "ltr", text: x.name, style: "display:block" }), el("span", { "class": "ss", text: x.sub.split(" \u00b7 ")[0], style: "display:block" })]), el("span", { "class": "st", text: "\u2713 Finished" })];
+        g0.appendChild(x.href ? el("a", { "class": "task done", href: x.href }, kids) : el("a", { "class": "task done" }, kids));
+      } else if (x.href) g0.appendChild(el("a", { "class": "task now", href: x.href, "data-mk": mk }, [
+        el("span", {}, [el("span", { "class": "sn", dir: "ltr", text: x.name }), el("span", { "class": "ss", text: shortSub(x.sub) })]),
+        el("span", { "class": "st", text: "Study now" })
+      ]));
+      else g0.appendChild(el("div", { "class": "task none", "data-mk": mk }, [
+        el("span", {}, [el("span", { "class": "sn", dir: "ltr", text: x.name, style: "display:block" }), el("span", { "class": "ss", text: shortSub(x.sub), style: "display:block" })]),
+        el("span", { "class": "st", text: "Soon" })
+      ]));
     });
-    fd.appendChild(fg); wrap.appendChild(fd);
+    wrap.appendChild(g0);
   }
   var more = null;
   days.forEach(function (dy) {

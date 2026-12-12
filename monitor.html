@@ -218,8 +218,9 @@ async function render(){
   [['f','vina','فينا'],['a','ara','آرا']].forEach(function(g){
     var c=el('div','card');c.appendChild(el('h2',null,g[2]+' — المهام'));
     var days=nextDays(5);
-    (EXAMS[g[1]]||[]).map(function(x,i){return {x:x,i:i}}).filter(function(o){return exEnd(o.x.date)>new Date()}).sort(function(a,b){return a.x.date<b.x.date?-1:(a.x.date>b.x.date?1:a.i-b.i)}).map(function(o){return o.x}).forEach(function(x,xi){
-      if(xi===0)c.appendChild(el('h3',null,'الامتحانات القادمة'));
+    (EXAMS[g[1]]||[]).map(function(x,i){return {x:x,i:i}}).sort(function(a,b){return a.x.date<b.x.date?-1:(a.x.date>b.x.date?1:a.i-b.i)}).map(function(o){return o.x}).forEach(function(x,xi){
+      if(xi===0)c.appendChild(el('h3',null,'الامتحانات'));
+      if(exEnd(x.date)<=new Date()){var fl=el('div','okc','✓ ');fl.style.cssText='display:flex;align-items:center;gap:6px;border-top:1px solid var(--line);padding:6px 8px;min-height:44px;background:#f0fdf4;border-radius:8px';var fb=el('bdi',null,x.name);fb.dir='ltr';fl.appendChild(fb);fl.appendChild(document.createTextNode('  —  '+x.sub.split(' · ')[0]+'  —  انتهى'));c.appendChild(fl);return}
       var key='exam:'+x.date+':'+g[1]+':'+x.sid,mk=MARKS[key];
       var btn=el('button',mk?null:'pri',mk?'إلغاء':'تمّت');btn.style.cssText='min-width:84px;padding:6px 12px;min-height:40px';
       var msg=el('p','warn','');msg.style.margin='0';
@@ -227,8 +228,6 @@ async function render(){
       var line=el('div');line.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding:6px 0;min-height:48px';
       var tx=el('span',mk?'okc':'warn');if(mk)tx.appendChild(document.createTextNode('✓ '));var nb=el('bdi',null,x.name);nb.dir='ltr';tx.appendChild(nb);tx.appendChild(document.createTextNode('  —  '+x.sub));
       line.appendChild(tx);line.appendChild(btn);c.appendChild(line);c.appendChild(msg)});
-    var fin=(EXAMS[g[1]]||[]).filter(function(x){return exEnd(x.date)<=new Date()}).sort(function(a,b){return a.date<b.date?1:(a.date>b.date?-1:0)});
-    if(fin.length){var fdt=el('details');fdt.appendChild(el('summary',null,'الامتحانات المنتهية ('+fin.length+')'));fin.forEach(function(x){var fl=el('div','okc','✓ ');fl.style.cssText='border-top:1px solid var(--line);padding:6px 0;min-height:40px';var fb=el('bdi',null,x.name);fb.dir='ltr';fl.appendChild(fb);fl.appendChild(document.createTextNode('  —  '+x.sub.split(' · ')[0]));fdt.appendChild(fl)});c.appendChild(fdt)}
     days.forEach(function(dy,di){
       var box=di===0?c:null,det=null;
       if(di>0){if(!det0){det0=el('details');det0.appendChild(el('summary',null,'الأيام القادمة'));c.appendChild(det0)}box=det0}
