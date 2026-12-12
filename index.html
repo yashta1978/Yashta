@@ -716,10 +716,14 @@ function relDay(x) {
   var t = new Date(), a = new Date(t.getFullYear(), t.getMonth(), t.getDate()), diff = Math.round((x - a) / 86400000);
   return diff === 0 ? "Today" : (diff === 1 ? "Tomorrow" : "Next");
 }
+function examEnd(d) { var p = String(d).split("-"); return new Date(+p[0], +p[1] - 1, +p[2], 10, 0, 0); }
 function pendingExams(id) {
-  var first = dateKey(firstSchoolDate());
-  return (EXAMS[id] || []).map(function (x, i) { return { x: x, i: i }; }).filter(function (o) { return o.x.date >= first; })
+  /* Only the next exam day is shown. It disappears at 10:00 on its own day, then the following exam day appears. */
+  var now = new Date();
+  var list = (EXAMS[id] || []).map(function (x, i) { return { x: x, i: i }; }).filter(function (o) { return examEnd(o.x.date) > now; })
     .sort(function (a, b) { return a.x.date < b.x.date ? -1 : (a.x.date > b.x.date ? 1 : a.i - b.i); }).map(function (o) { return o.x; });
+  if (!list.length) return [];
+  return list.filter(function (x) { return x.date === list[0].date; });
 }
 var FREEDAYS = { vina: { "2026-12-21": 1 }, ara: {} };
 function nextExamText(id, key) {
