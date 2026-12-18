@@ -78,6 +78,7 @@ function syncLine(rep){
 function bookCard(book,rep,err){
   if(rep&&rep.kind==='lessons')return lessonsCard(rep);
   var c=el('div','card');c.appendChild(el('h2',null,book.label||book.id));
+  if(book.id==='math7'){var ol=el('a','note','← افتح مسار الرياضيات (ص ٤–٩٥)');ol.href='math7-book-path-4-95-v1.html';ol.style.cssText='display:block;padding:12px;font-weight:700';c.appendChild(ol)}
   if(err){c.appendChild(el('p','warn','تعذّر جلب التقرير: '+err));return c}
   if(rep.none){c.appendChild(el('p','warn','لا يوجد تقرير بعد. لم يُسجَّل جهاز البنت أو لم تبدأ.'));return c}
   var a=ago(rep.upd);c.appendChild(el('p',a.h>24?'warn':'ok','آخر تقرير: '+a.t+(a.h>24?' (انقطع الإرسال: تحقق من الجهاز)':'')));
