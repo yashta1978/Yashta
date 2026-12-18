@@ -962,9 +962,16 @@ function viewSubject(id, subId) {
   if (!sub.lessons.length) grid.appendChild(el("p", { "class": "empty", text: "No lessons yet. They will appear here once they are added." }));
   wrap.appendChild(grid);
   if (sub.previous && sub.previous.length) {
-    wrap.appendChild(el("h3", { "class": "prev", text: "Previous versions" }));
+    var many = sub.previous.length > 8;
+    var ph = el("h3", { "class": "prev", text: many ? "Previous versions (" + sub.previous.length + ") \u25B8 tap to show" : "Previous versions" });
+    wrap.appendChild(ph);
     var pl = el("div", { "class": "prev-list" }, []);
     sub.previous.forEach(function (l) { pl.appendChild(lessonLink(l, id)); });
+    if (many) {
+      pl.style.display = "none"; ph.style.cursor = "pointer"; ph.style.minHeight = "44px"; ph.setAttribute("role", "button"); ph.tabIndex = 0;
+      var tg = function () { var o = pl.style.display === "none"; pl.style.display = o ? "grid" : "none"; ph.textContent = "Previous versions (" + sub.previous.length + ") " + (o ? "\u25BE tap to hide" : "\u25B8 tap to show"); };
+      ph.addEventListener("click", tg); ph.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tg(); } });
+    }
     wrap.appendChild(pl);
   }
   app.replaceChildren(wrap);
