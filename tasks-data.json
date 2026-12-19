@@ -1,0 +1,343 @@
+{
+ "version": 1,
+ "note": "Tasks data: timetable, homework, exams, free days. Read by index-v2.html and the whiteboard.",
+ "updated": "2026-12-19",
+ "timetable": {
+  "vina": {
+   "0": [
+    "kurdish",
+    "science",
+    "english",
+    "arabic",
+    "islamic",
+    "math",
+    "social-value"
+   ],
+   "1": [
+    "science",
+    "english",
+    "math",
+    "art",
+    "pe",
+    "islamic",
+    "arabic"
+   ],
+   "2": [
+    "kurdish",
+    "english",
+    "social-studies",
+    "math",
+    "ict",
+    "science",
+    "reading-writing"
+   ],
+   "3": [
+    "kurdish",
+    "music",
+    "pe",
+    "science",
+    "math",
+    "english",
+    "arabic"
+   ],
+   "4": [
+    "social-studies",
+    "english",
+    "arabic",
+    "kurdish",
+    "science",
+    "social-value",
+    "math"
+   ]
+  },
+  "ara": {
+   "0": [
+    "arabic",
+    "science",
+    "music",
+    "math",
+    "social-studies",
+    "kurdish",
+    "english"
+   ],
+   "1": [
+    "science",
+    "kurdish",
+    "math",
+    "reading-writing",
+    "social-studies",
+    "social-value",
+    "english"
+   ],
+   "2": [
+    "arabic",
+    "social-value",
+    "pe",
+    "math",
+    "kurdish",
+    "english",
+    "science"
+   ],
+   "3": [
+    "ict",
+    "science",
+    "art",
+    "english",
+    "arabic",
+    "kurdish",
+    "math"
+   ],
+   "4": [
+    "english",
+    "arabic",
+    "social-studies",
+    "math",
+    "science",
+    "english",
+    "islamic"
+   ]
+  }
+ },
+ "homework": {
+  "vina": {
+   "art": {
+    "title": "Art — exam Sun 20/12 (Picasso and Mondrian)",
+    "href": "art6-exam-picasso-mondrian-v1.html",
+    "key": "",
+    "plain": true,
+    "first": true
+   },
+   "science": {
+    "title": "Science — Sexual Reproduction in Flowering Plants (pp. 139, 140, 142)",
+    "href": "science6-book-v23.html",
+    "key": "sci6-vegprop-progress-v1"
+   },
+   "social-studies": {
+    "title": "Social Studies — ئەزموونا کۆمەڵایەتی (ل.٢٥–٣٩، بێ ٢٨ و ٣٣)",
+    "href": "komelayeti-6a-book-v5.html",
+    "key": "soc6-p25-progress-v1"
+   },
+   "islamic": {
+    "title": "Islamic — وانەیا ٦ و ٧ (ل.١٨–٢٤)",
+    "href": "islamic6-book-v4.html",
+    "key": "is6-book-progress-v1",
+    "first": true
+   },
+   "arabic": {
+    "title": "Arabic — Dictation: سمير (Sunday 06/12)",
+    "href": "arabic6-samir-dictation-v6.html",
+    "key": "ar6-samir-dictation-v1",
+    "first": true
+   },
+   "kurdish": {
+    "title": "Kurdish — ژیرییا دەستکرد و ڕێزمان (pp. 36–47)",
+    "href": "kurdish6-book-v2.html",
+    "key": "kur6-p36-progress-v1",
+    "first": true
+   },
+   "math": {
+    "title": "Math — Integers quiz Thu 03/12 (pp. 54–86)",
+    "href": "math6-integers-book-v5.html",
+    "key": "vm6-progress-v1",
+    "first": true
+   }
+  },
+  "ara": {
+   "math": {
+    "title": "Math — exam Sat 19/12 (pp. 4–95)",
+    "href": "math7-book-v1.html",
+    "key": "m7book-progress-v1",
+    "first": true
+   },
+   "ict": {
+    "title": "ICT — exam Sun 20/12 (pp. 6–47)",
+    "href": "ict7-exam-book-v2.html",
+    "key": "ict7-exam-book-v1",
+    "first": true
+   },
+   "art": {
+    "title": "Art — exam Sun 20/12 (Picasso and Mondrian)",
+    "href": "art7-exam-picasso-mondrian-v1.html",
+    "key": "",
+    "plain": true,
+    "first": true
+   },
+   "science": {
+    "title": "Science — Units 1–3",
+    "href": "science7-book-v32.html",
+    "key": "",
+    "plain": true
+   },
+   "social-studies": {
+    "title": "Social Studies — exam /60 (pp. 12–61)",
+    "href": "komelayeti-7a-book-v43.html",
+    "key": "soc7-book-progress-v1"
+   },
+   "arabic": {
+    "title": "Arabic — الوحدة ١ الوصف + إنشاء الشتاء (pp. 8–35)",
+    "href": "arabic7-book-v18.html",
+    "key": "ar7-book-progress-v1",
+    "first": true
+   },
+   "kurdish": {
+    "title": "Kurdish — زەینەب خان (کچە کورد) (p. 101)",
+    "href": "kurdish7-book-v3.html",
+    "key": "kur7-p30-progress-v1",
+    "first": true
+   },
+   "islamic": {
+    "title": "Islamic — كويز ٢٣/١٢ (ص ١١–٢٢)",
+    "href": "islamic7-book-v2.html",
+    "key": "isl7-progress-v1",
+    "first": true
+   }
+  }
+ },
+ "exams": {
+  "vina": [
+   {
+    "date": "2026-12-15",
+    "sid": "science",
+    "name": "Science exam",
+    "sub": "Tuesday 15/12/2026 · 8:30 AM · Pages to be announced",
+    "href": "science6-book-v23.html"
+   },
+   {
+    "date": "2026-12-16",
+    "sid": "kurdish",
+    "name": "Kurdish exam",
+    "sub": "Wednesday 16/12/2026 · 8:30 AM · Pages to be announced",
+    "href": "kurdish6-book-v2.html"
+   },
+   {
+    "date": "2026-12-17",
+    "sid": "english",
+    "name": "English exam",
+    "sub": "Thursday 17/12/2026 · 8:30 AM · Pages to be announced"
+   },
+   {
+    "date": "2026-12-19",
+    "sid": "math",
+    "name": "Math exam",
+    "sub": "Saturday 19/12/2026 · 8:30 AM · Pages to be announced",
+    "href": "math6-integers-book-v5.html"
+   },
+   {
+    "date": "2026-12-20",
+    "sid": "social-value",
+    "name": "Social Values exam",
+    "sub": "Sunday 20/12/2026 · 8:30 AM · Pages to be announced"
+   },
+   {
+    "date": "2026-12-20",
+    "sid": "art",
+    "name": "Art exam",
+    "sub": "Sunday 20/12/2026 · 8:30 AM · Picasso and Mondrian (teacher sheets)",
+    "href": "art6-exam-picasso-mondrian-v1.html"
+   },
+   {
+    "date": "2026-12-22",
+    "sid": "social-studies",
+    "name": "Social Studies exam",
+    "sub": "Tuesday 22/12/2026 · 8:30 AM · Pages to be announced",
+    "href": "komelayeti-6a-book-v5.html"
+   },
+   {
+    "date": "2026-12-23",
+    "sid": "islamic",
+    "name": "Islamic exam",
+    "sub": "Wednesday 23/12/2026 · 8:30 AM · Pages to be announced",
+    "href": "islamic6-book-v4.html"
+   },
+   {
+    "date": "2026-12-24",
+    "sid": "arabic",
+    "name": "Arabic exam",
+    "sub": "Thursday 24/12/2026 · 8:30 AM · Pages to be announced",
+    "href": "arabic6-book-v11.html"
+   }
+  ],
+  "ara": [
+   {
+    "date": "2026-12-15",
+    "sid": "arabic",
+    "name": "Arabic exam",
+    "sub": "Tuesday 15/12/2026 · 8:30 AM · Units 1–3 (pp. 8–81) + essays: Winter; Knowledge is light, ignorance is darkness",
+    "href": "arabic7-book-v18.html"
+   },
+   {
+    "date": "2026-12-16",
+    "sid": "english",
+    "name": "English exam",
+    "sub": "Wednesday 16/12/2026 · 8:30 AM · Pages to be announced"
+   },
+   {
+    "date": "2026-12-17",
+    "sid": "social-studies",
+    "name": "Social Studies exam",
+    "sub": "Thursday 17/12/2026 · 8:30 AM · /60 · Pages 12–61",
+    "href": "komelayeti-7a-book-v43.html"
+   },
+   {
+    "date": "2026-12-19",
+    "sid": "math",
+    "name": "Math exam",
+    "sub": "Saturday 19/12/2026 · 8:30 AM · Pages 4–95",
+    "href": "math7-book-v1.html"
+   },
+   {
+    "date": "2026-12-20",
+    "sid": "art",
+    "name": "Art exam",
+    "sub": "Sunday 20/12/2026 · 8:30 AM · Picasso and Mondrian (teacher sheets)",
+    "href": "art7-exam-picasso-mondrian-v1.html"
+   },
+   {
+    "date": "2026-12-20",
+    "sid": "ict",
+    "name": "ICT exam",
+    "sub": "Sunday 20/12/2026 · 8:30 AM · Pages 6–47",
+    "href": "ict7-exam-book-v2.html"
+   },
+   {
+    "date": "2026-12-21",
+    "sid": "science",
+    "name": "Science exam",
+    "sub": "Monday 21/12/2026 · 8:30 AM · Pages to be announced",
+    "href": "science7-book-v32.html"
+   },
+   {
+    "date": "2026-12-22",
+    "sid": "social-value",
+    "name": "Social Values exam",
+    "sub": "Tuesday 22/12/2026 · 8:30 AM · Pages to be announced"
+   },
+   {
+    "date": "2026-12-22",
+    "sid": "pe",
+    "name": "PE exam",
+    "sub": "Tuesday 22/12/2026 · 8:30 AM · Pages to be announced"
+   },
+   {
+    "date": "2026-12-23",
+    "sid": "islamic",
+    "name": "Islamic exam",
+    "sub": "Wednesday 23/12/2026 · 8:30 AM · Pages to be announced",
+    "href": "islamic7-book-v2.html"
+   },
+   {
+    "date": "2026-12-24",
+    "sid": "kurdish",
+    "name": "Kurdish exam",
+    "sub": "Thursday 24/12/2026 · 8:30 AM · Pages to be announced",
+    "href": "kurdish7-book-v3.html"
+   }
+  ]
+ },
+ "freedays": {
+  "vina": {
+   "2026-12-21": 1
+  },
+  "ara": {}
+ }
+}
